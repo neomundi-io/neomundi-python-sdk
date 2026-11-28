@@ -12,7 +12,7 @@ Accédez aux mesures comportementales après chaque appel instrumenté via REST 
 
 **Moins de suppositions. Plus de preuves.** Instrumentez une interaction IA, examinez les signaux mesurés et leur provenance, puis accédez depuis Python aux contrôles de vérification disponibles.
 
-**[Commencer](#install)** · **[Première mesure](#measure)** · **[Vérifier les preuves](#verify)**
+**[Commencer](#install)** · **[Première mesure](#measure)** · **[Vérifier les preuves](#verify)** · **[Documentation de référence](https://neomundi-python-sdk.readthedocs.io/)**
 
 [![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING_FR.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING_FR.md) [![Live](https://img.shields.io/badge/qualification_r%C3%A9elle-REST_%2B_SSE_PASS_2026--11--26-green)](#où-en-sommes-nous-) [![Tests](https://img.shields.io/badge/tests_hors_ligne-425_r%C3%A9ussis-green)](#où-en-sommes-nous-)
 

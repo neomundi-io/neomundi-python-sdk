@@ -12,7 +12,7 @@ Access behavioral measurements after each instrumented call via REST or through 
 
 **Less guesswork. More evidence.** Instrument an AI interaction, inspect measured signals and their provenance, and access the supported verification checks from Python.
 
-**[Get started](#install)** · **[First measurement](#measure)** · **[Verify the evidence](#verify)**
+**[Get started](#install)** · **[First measurement](#measure)** · **[Verify the evidence](#verify)** · **[Reference documentation](https://neomundi-python-sdk.readthedocs.io/)**
 
 [![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING.md) [![Live](https://img.shields.io/badge/live_qualification-REST_%2B_SSE_passed_2026--11--26-green)](#where-we-stand) [![Tests](https://img.shields.io/badge/offline_tests-425_passed-green)](#where-we-stand)
 
