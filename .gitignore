@@ -121,3 +121,26 @@ desktop.ini
 govern-v3/
 portal/
 alembic/
+
+# ---------------------------------------------------------------------
+# Garde-fou : chemins systeme Windows aspires par un `git add` lance
+# depuis le mauvais repertoire.
+#
+# Le 2026-11-28, quatre fichiers de cache d'icones (989 184 octets) se
+# sont retrouves ici sous le chemin LITTERAL
+# %SystemDrive%/ProgramData/Microsoft/Windows/Caches/, et ont rendu le
+# depot inclonable sous Windows : `git clone` echoue sur "Filename too
+# long" avant meme d'ecrire l'arbre de travail. Le README dit pourtant
+# a un contributeur de cloner ce depot.
+#
+# Ces motifs sont litteraux : la variable n'est pas developpee, c'est
+# le nom du repertoire tel qu'il a ete commite.
+# ---------------------------------------------------------------------
+%SystemDrive%/
+%SystemRoot%/
+%USERPROFILE%/
+%APPDATA%/
+%LOCALAPPDATA%/
+%ProgramData%/
+*.ver0x*.db
+cversions.*.db
