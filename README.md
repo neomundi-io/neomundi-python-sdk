@@ -18,11 +18,13 @@ Access behavioral measurements after each instrumented call via REST or through 
 
 **[Get started](#install)** · **[First measurement](#measure)** · **[Verify the evidence](#verify)** · **[Reference documentation](https://neomundi-python-sdk.readthedocs.io/)**
 
-[![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING.md) [![Live](https://img.shields.io/badge/live_qualification-REST_%2B_SSE_passed_2026--11--26-green)](#where-we-stand) [![Tests](https://img.shields.io/badge/offline_tests-425_passed-green)](#where-we-stand)
+[![EU AI Act Evidence Pack](https://img.shields.io/badge/EU_AI_Act-Evidence_Pack_demonstration-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING.md) [![Live](https://img.shields.io/badge/live_qualification-REST_%2B_SSE_passed_2026--11--26-green)](#where-we-stand) [![Tests](https://img.shields.io/badge/offline_tests-425_passed-green)](#where-we-stand)
 
 NeoMundi product chain — **INSTALL** → TRACE → MEASURE → VERIFY → ACT. This repository is the **Python client**: it installs the chain into your application, instruments your own call, and exposes the measurements without interpreting them. It embeds no threshold and derives no verdict.
 
 [Product architecture](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Capability audit](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [All components](https://github.com/orgs/neomundi-io/repositories)
+
+What this SDK makes possible at the end of the chain: **[an Evidence Pack you can download and check](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)**.
 
 **[neomundi.io](https://neomundi.io/)**
 
