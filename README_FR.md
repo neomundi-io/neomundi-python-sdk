@@ -4,6 +4,10 @@
 
 # SDK Python NeoMundi
 
+**Connectez votre infrastructure IA existante.**
+
+Le SDK Python constitue le point d'entrée d'instrumentation pour les mesures traçables et les preuves vérifiables en aval, sans remplacer votre modèle ni votre application.
+
 ### Installer. Mesurer. Vérifier.
 
 **Instrumentez vos interactions IA en exécution, directement depuis votre application Python.**
