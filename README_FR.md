@@ -14,9 +14,7 @@ Le SDK Python constitue le point d'entrée d'instrumentation pour les mesures tr
 
 **Instrumentez vos interactions IA en exécution, directement depuis votre application Python.**
 
-Accédez aux mesures comportementales après chaque appel instrumenté via REST ou par le proxy de génération SSE, pour alimenter la surveillance continue et les décisions de votre application.
-
-**Moins de suppositions. Plus de preuves.** Instrumentez une interaction IA, examinez les signaux mesurés et leur provenance, puis accédez depuis Python aux contrôles de vérification disponibles.
+Accédez aux mesures comportementales après chaque appel instrumenté via REST ou par le proxy de génération SSE, pour alimenter la surveillance continue et les décisions de votre application. Examinez les signaux mesurés et leur provenance, puis atteignez depuis Python les contrôles de vérification disponibles.
 
 **[Commencer](#install)** · **[Première mesure](#measure)** · **[Vérifier les preuves](#verify)** · **[Documentation de référence](https://neomundi-python-sdk.readthedocs.io/)**
 
@@ -31,9 +29,6 @@ Chaîne produit NeoMundi — **INSTALL** → TRACE → MEASURE → VERIFY → AC
 </div>
 
 ---
-
-> **Connectez votre application d'IA. Tracez chaque interaction. Mesurez son
-> comportement. Vérifiez la preuve.**
 
 **INSTALL → TRACE → MEASURE → VERIFY** — les quatre étapes que ce SDK touche.
 **ACT** est la cinquième étape de la chaîne : elle est servie par les exports et
@@ -307,10 +302,13 @@ et [les vérifications effectuées](docs/VERIFICATION_V2.md).
 
 ## Construit sur ce SDK
 
-Vous n'avez pas à écrire un appel de mesure par point d'appel. Sept
-intégrations attachent le SDK là où votre framework possède déjà un point
-d'accroche, et chacune porte un niveau de preuve que la CI **calcule** depuis
-une preuve versionnée, au lieu de le lire dans un README.
+Vous n'avez pas à écrire un appel de mesure par point d'appel. La
+bibliothèque d'intégrations attache le SDK là où votre framework possède déjà
+un point d'accroche, et chaque intégration porte un niveau de preuve que la CI
+**calcule** depuis une preuve versionnée, au lieu de le lire dans un README.
+Les hôtes ci-dessous sont ceux en **E2** ; le
+[catalogue](https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG_FR.md)
+généré tient la liste complète et chaque niveau.
 
 | Votre pile | Paquet | Preuve |
 |---|---|---|

@@ -14,9 +14,7 @@ The Python SDK provides the instrumentation entry point for traceable measuremen
 
 **Instrument your AI interactions at runtime, directly from your Python application.**
 
-Access behavioral measurements after each instrumented call via REST or through the SSE generation proxy, to support ongoing monitoring and application-level decisions.
-
-**Less guesswork. More evidence.** Instrument an AI interaction, inspect measured signals and their provenance, and access the supported verification checks from Python.
+Access behavioral measurements after each instrumented call via REST or through the SSE generation proxy, to support ongoing monitoring and application-level decisions. Inspect measured signals and their provenance, and reach the supported verification checks from Python.
 
 **[Get started](#install)** · **[First measurement](#measure)** · **[Verify the evidence](#verify)** · **[Reference documentation](https://neomundi-python-sdk.readthedocs.io/)**
 
@@ -31,9 +29,6 @@ NeoMundi product chain — **INSTALL** → TRACE → MEASURE → VERIFY → ACT.
 </div>
 
 ---
-
-> **Connect your AI application. Trace every interaction. Measure its behavior.
-> Verify the evidence.**
 
 **INSTALL → TRACE → MEASURE → VERIFY** — the four steps this SDK touches. **ACT**
 is the fifth step of the chain and is served by the platform's exports and
@@ -296,10 +291,13 @@ See [the 3.5.0 compatibility scope](docs/COMPATIBILITY_350.md) and
 
 ## Built on this SDK
 
-You do not have to write a measurement call per call site. Seven integrations
-attach the SDK where your framework already has a hook, and each carries an
-evidence level that CI **computes** from a committed proof rather than
-reading from a README.
+You do not have to write a measurement call per call site. The integration
+library attaches the SDK where your framework already has a hook, and each
+integration carries an evidence level that CI **computes** from a committed
+proof rather than reading from a README. The hosts below are the ones at
+**E2**; the generated
+[catalogue](https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG.md)
+holds the full list and every level.
 
 | Your stack | Package | Evidence |
 |---|---|---|
