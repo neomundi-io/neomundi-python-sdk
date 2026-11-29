@@ -4,6 +4,10 @@
 
 # NeoMundi Python SDK
 
+**Connect your existing AI stack.**
+
+The Python SDK provides the instrumentation entry point for traceable measurements and downstream verifiable evidence, without replacing your model or application.
+
 ### Install. Measure. Verify.
 
 **Instrument your AI interactions at runtime, directly from your Python application.**
