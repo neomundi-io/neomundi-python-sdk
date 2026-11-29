@@ -18,11 +18,13 @@ Accédez aux mesures comportementales après chaque appel instrumenté via REST 
 
 **[Commencer](#install)** · **[Première mesure](#measure)** · **[Vérifier les preuves](#verify)** · **[Documentation de référence](https://neomundi-python-sdk.readthedocs.io/)**
 
-[![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING_FR.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING_FR.md) [![Live](https://img.shields.io/badge/qualification_r%C3%A9elle-REST_%2B_SSE_PASS_2026--11--26-green)](#où-en-sommes-nous-) [![Tests](https://img.shields.io/badge/tests_hors_ligne-425_r%C3%A9ussis-green)](#où-en-sommes-nous-)
+[![Evidence Pack EU AI Act](https://img.shields.io/badge/EU_AI_Act-d%C3%A9monstration_Evidence_Pack-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING_FR.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING_FR.md) [![Live](https://img.shields.io/badge/qualification_r%C3%A9elle-REST_%2B_SSE_PASS_2026--11--26-green)](#où-en-sommes-nous-) [![Tests](https://img.shields.io/badge/tests_hors_ligne-425_r%C3%A9ussis-green)](#où-en-sommes-nous-)
 
 Chaîne produit NeoMundi — **INSTALL** → TRACE → MEASURE → VERIFY → ACT. Ce dépôt est le **client Python** : il installe la chaîne dans votre application, instrumente votre propre appel et expose les mesures sans les interpréter. Il n'embarque aucun seuil et ne dérive aucun verdict.
 
 [Architecture produit](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.fr.md) · [Audit des capacités](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [Tous les composants](https://github.com/orgs/neomundi-io/repositories)
+
+Ce que ce SDK rend possible en bout de chaîne : **[un Evidence Pack que l'on peut télécharger et contrôler](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)**.
 
 **[neomundi.io](https://neomundi.io/)**
 
