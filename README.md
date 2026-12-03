@@ -139,6 +139,19 @@ with NeoMundiClient(
   were read on 2026-11-15: none accepts an interaction without measuring it.
   Closing a trace therefore issues `POST /v1/govern` — one metered call.
   `submit=False` opens no socket at all.
+- ⚠ **And `submit=False` is not a key-free mode.** `NeoMundiClient` cannot be
+  built without credentials at all: `api_key` and `base_url` are **required**
+  positional arguments, and the key's prefix is checked **locally** against
+  `ct_live_`, `ct_test_` and `ct_trial_` before any call. So the local path
+  works end to end — `outcome` reads `not_submitted_local_only`, `request_id`
+  and `result` are `None`, and the latency is real — but it needs a key of
+  valid shape to start. 🟢 Measured on 2.2.0 from PyPI, in a clean
+  environment, on 2026-12-03.
+- 🟢 **The connectors are where a genuinely key-free path lives.**
+  `submit=False` on `otel-neomundi`, `litellm-neomundi`, `mlflow-neomundi`,
+  `openai-agents-neomundi` or `agent-framework-neomundi` needs **no key at
+  all**, because they do not build a client until you ask them to submit.
+  ⚠ Do not read this bullet as the SDK offering the same thing: it does not.
 - 🔴 **The token count is never invented.** Without `token_count`, nothing is
   sent and a `ConfigurationError` is raised. The deployed contract requires it
   and the deployed response republishes it as
