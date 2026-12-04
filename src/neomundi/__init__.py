@@ -35,9 +35,14 @@ from __future__ import annotations
 
 #: `2.1.0` ajoute `trace()` et `verify()` à la surface publiée. La
 #: publication reste verrouillée par un flux manuel épinglé sur un tag
-#: exact (`sdk-v2.2.0`), une phrase de confirmation et l'environnement
+#: exact (`sdk-v2.2.1`), une phrase de confirmation et l'environnement
 #: GitHub `pypi` : le numéro a été re-pointé, aucun verrou n'a été retiré.
-__version__ = "2.2.0"
+#:
+#: ⚠ `2.2.1` ne change AUCUN comportement : elle porte la clarification du
+#: README sur `submit=False`, qui ne parvient à un lecteur que par une
+#: publication — le `long_description` servi par PyPI est figé à la
+#: version qui l'a téléversé.
+__version__ = "2.2.1"
 
 # Importe tot, et volontairement avant `API_CONTRACT` qui s'en sert :
 # `models` ne depend que de `.errors`, donc aucune circularite.

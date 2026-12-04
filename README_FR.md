@@ -53,7 +53,7 @@ Le SDK instrumente les interactions et transporte les mesures ; il ne définit p
 
 | Étape | Ce que c'est | État |
 |---|---|---|
-| **INSTALL** | `pip install neomundi` — `2.2.0` publiée le 2026-11-26 | **Réel** — `trace()` et `verify()` sont dans la roue publiée |
+| **INSTALL** | `pip install neomundi` — `2.2.0` publiée le 2026-11-26 ; ⚠ `2.2.1` relue, **téléversement en attente** | **Réel** — `trace()` et `verify()` sont dans la roue publiée |
 | **TRACE** | `client.trace()` — chronomètre local, identifiant de corrélation, soumission explicite | **Disponible** — refermer une trace soumet une mesure facturée via l'API ; il n'existe pas de route de traçage seule |
 | **MEASURE** | `client.govern()` (REST post-call) et `client.stream()` (proxy de génération SSE) | **Réel** — qualifié en direct contre l'API hébergée le 2026-11-13, REST et SSE tous les deux PASS |
 | **VERIFY** | `client.verify()` / `client.verify_audit_certificate()` (routes publiques et non facturées) et `verify_evidence_archive()` (vérificateur Evidence indépendant) | **Réel pour l'authenticité d'émission. L'intégrité d'archive demande un second paquet.** |
