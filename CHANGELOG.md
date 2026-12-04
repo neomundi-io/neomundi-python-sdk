@@ -5,6 +5,40 @@ Versionnement sémantique.
 
 ---
 
+## [2.2.1] — relue ; téléversement en attente
+
+**Aucun changement de comportement.** Cette version porte une seule
+correction, documentaire, et elle ne parvient à un lecteur que par une
+publication : le `long_description` que PyPI sert est figé à la version qui
+l'a téléversé.
+
+### Corrigé
+
+- 🔴 **`submit=False` n'est PAS un mode sans clé, et le README se taisait.**
+  Mesuré sur `2.2.0` installée depuis PyPI, environnement vierge, le
+  2026-12-03 : `NeoMundiClient()` lève `TypeError` — `api_key` et `base_url`
+  sont des arguments **positionnels requis** — et `api_key=None` lève
+  `ConfigurationError`. ⚠ La phrase du README était **exacte**
+  (« `submit=False` opens no socket at all », rangée sous *what it refuses
+  to pretend ») : le défaut était un **silence**, pas un mensonge.
+- 🟢 Deux puces l'écrivent désormais, et la seconde nomme ce que le SDK
+  **n'offre pas** : le parcours réellement sans clé vit dans les
+  **connecteurs**, où `submit=False` n'exige aucune clé parce qu'ils ne
+  construisent pas de client avant qu'on leur demande de soumettre.
+
+⚠ **Ce titre deviendra `— <AAAA-MM-JJ>`** quand l'artefact sera sur PyPI, et
+pas avant : la porte exige un tag exact, une phrase de confirmation et une
+approbation sur l'environnement `pypi`, dont la date est inconnue d'ici.
+
+---
+
+⚠ **`2.2.0` n'a pas de section dans ce journal.** Elle a été publiée le
+2026-11-26 — relevé sur PyPI — sans que ce fichier l'enregistre. L'absence
+est nommée ici plutôt que comblée après coup : reconstituer un contenu de
+version serait une affirmation sans source.
+
+---
+
 ## [2.1.0] — 2026-11-15 — INSTALL → TRACE → MEASURE → VERIFY
 
 **Publiée sur PyPI.** `pip install --upgrade neomundi` apporte désormais

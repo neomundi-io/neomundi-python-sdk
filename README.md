@@ -53,7 +53,7 @@ The SDK instruments and transports measurements; it does not define policies or 
 
 | Step | What it is | Status |
 |---|---|---|
-| **INSTALL** | `pip install neomundi` — `2.2.0` published 2026-11-26 | **Real** — `trace()` and `verify()` ship in the published wheel |
+| **INSTALL** | `pip install neomundi` — `2.2.0` published 2026-11-26; ⚠ `2.2.1` reviewed, **upload pending** | **Real** — `trace()` and `verify()` ship in the published wheel |
 | **TRACE** | `client.trace()` — local stopwatch, correlation id, explicit submission | **Available** — closing a trace submits one metered measurement through the API; there is no trace-only route |
 | **MEASURE** | `client.govern()` (post-call REST) and `client.stream()` (SSE generation proxy) | **Real** — live-qualified against the hosted API on 2026-11-26, REST and SSE both passed |
 | **VERIFY** | `client.verify()` / `client.verify_audit_certificate()` (public, unmetered API routes) and `verify_evidence_archive()` (independent Evidence verifier) | **Real for emission authenticity. Archive integrity needs a second package.** |
