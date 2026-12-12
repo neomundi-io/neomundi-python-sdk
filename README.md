@@ -4,31 +4,13 @@
 
 # NeoMundi Python SDK
 
-**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+Instrument your Python application, run your first measurement and verify the resulting evidence.
 
-**Connect your existing AI stack.**  
-**Measure AI behavior continuously.**  
-**Generate verifiable evidence on demand.**
+[![Get an API key — 500 free observations](https://img.shields.io/static/v1?label=API&message=500%20free%20observations&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-The Python SDK provides the instrumentation entry point for traceable measurements and downstream verifiable evidence, without replacing your model or application.
+[Install](#install) · [First measurement](#measure) · [Verify evidence](#verify) · [Documentation](https://neomundi-python-sdk.readthedocs.io/)
 
-### Install. Measure. Verify.
-
-**Instrument your AI interactions at runtime, directly from your Python application.**
-
-Access behavioral measurements after each instrumented call via REST or through the SSE generation proxy, to support ongoing monitoring and application-level decisions. Inspect measured signals and their provenance, and reach the supported verification checks from Python.
-
-**[Get started](#install)** · **[First measurement](#measure)** · **[Verify the evidence](#verify)** · **[Reference documentation](https://neomundi-python-sdk.readthedocs.io/)**
-
-[![EU AI Act Evidence Pack](https://img.shields.io/badge/EU_AI_Act-Evidence_Pack_demonstration-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![PyPI version](https://img.shields.io/pypi/v/neomundi?style=flat-square)](https://pypi.org/project/neomundi/) [![REST](https://img.shields.io/badge/transport-REST-blue)](docs/STREAMING.md) [![SSE](https://img.shields.io/badge/transport-SSE-blue)](docs/STREAMING.md) [![Live](https://img.shields.io/badge/live_qualification-REST_%2B_SSE_passed_2026--11--26-green)](#where-we-stand) [![Tests](https://img.shields.io/badge/offline_tests-425_passed-green)](#where-we-stand)
-
-NeoMundi product chain — **INSTALL** → TRACE → MEASURE → VERIFY → ACT. This repository is the **Python client**: it installs the chain into your application, instruments your own call, and exposes the measurements without interpreting them. It embeds no threshold and derives no verdict.
-
-[Product architecture](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Capability audit](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [All components](https://github.com/orgs/neomundi-io/repositories)
-
-What this SDK makes possible at the end of the chain: **[an Evidence Pack you can download and check](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)**.
-
-**[neomundi.io](https://neomundi.io/)**
+[![Version du SDK Python / Python SDK version on PyPI](https://img.shields.io/pypi/v/neomundi?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi/)
 
 </div>
 
