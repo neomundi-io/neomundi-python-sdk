@@ -4,6 +4,8 @@
 
 # NeoMundi Python SDK
 
+**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+
 **Connect your existing AI stack.**  
 **Measure AI behavior continuously.**  
 **Generate verifiable evidence on demand.**

@@ -4,6 +4,8 @@
 
 # SDK Python NeoMundi
 
+**[Créer une clé API — 500 observations offertes](https://controltower.neomundi.io/welcome)**
+
 **Connectez votre infrastructure IA existante.**  
 **Mesurez le comportement des IA en continu.**  
 **Générez des preuves vérifiables à la demande.**
