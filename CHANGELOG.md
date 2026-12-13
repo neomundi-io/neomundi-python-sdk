@@ -5,7 +5,7 @@ Versionnement sémantique.
 
 ---
 
-## [Non publié]
+## [2.3.0] — 2026-12-13
 
 ### Modifié
 
@@ -23,7 +23,7 @@ Versionnement sémantique.
 
 ---
 
-## [2.2.1] — relue ; téléversement en attente
+## [2.2.1] — 2026-12-12
 
 **Aucun changement de comportement.** Cette version porte une seule
 correction, documentaire, et elle ne parvient à un lecteur que par une
