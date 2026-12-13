@@ -5,6 +5,24 @@ Versionnement sémantique.
 
 ---
 
+## [Non publié]
+
+### Modifié
+
+- **Messages utilisateur en anglais par défaut.** Les messages des
+  exceptions (`ConfigurationError`, `InvalidResponseError`,
+  `AggregateWithheldError`, `TimeoutError`, `NetworkError`,
+  `EvidenceVerifierUnavailable`, `ValueError` de `RetryPolicy`) sont
+  désormais rédigés en anglais, comme l'étaient déjà ceux du flux SSE. Les
+  types d'exception, leurs attributs et les codes machine (`reason`,
+  `outcome`, `error_code`) sont inchangés. Docstrings et commentaires restent
+  en français.
+- `GovernResult.format_score()` renvoie `"not measured"` par défaut (au lieu
+  de `"non mesuré"`) quand la valeur est absente ; `when_none=` permet
+  toujours de choisir le texte.
+
+---
+
 ## [2.2.1] — relue ; téléversement en attente
 
 **Aucun changement de comportement.** Cette version porte une seule

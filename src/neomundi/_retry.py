@@ -74,11 +74,11 @@ class RetryPolicy:
 
     def __post_init__(self) -> None:
         if self.max_attempts < 1:
-            raise ValueError("max_attempts doit être >= 1 (1 = aucun réessai).")
+            raise ValueError("max_attempts must be >= 1 (1 = no retry).")
         if self.backoff_initial < 0 or self.backoff_max < 0:
-            raise ValueError("Les délais de backoff doivent être positifs.")
+            raise ValueError("Backoff delays must be positive.")
         if self.backoff_multiplier < 1:
-            raise ValueError("backoff_multiplier doit être >= 1.")
+            raise ValueError("backoff_multiplier must be >= 1.")
 
     @property
     def enabled(self) -> bool:

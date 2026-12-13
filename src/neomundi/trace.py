@@ -252,10 +252,10 @@ class Trace:
             not isinstance(client_trace_id, str) or not client_trace_id.strip()
         ):
             raise ConfigurationError(
-                "client_trace_id doit être une chaîne non vide, ou être omis."
+                "client_trace_id must be a non-empty string, or omitted."
             )
         if not isinstance(submit, bool):
-            raise ConfigurationError("submit doit être un booléen.")
+            raise ConfigurationError("submit must be a boolean.")
 
         self._client = client
         self._submit = submit
@@ -379,18 +379,18 @@ class Trace:
             # entrerait dans `cost_proxy` et dans la densité volumétrique,
             # donc dans des chiffres présentés comme mesurés.
             raise ConfigurationError(
-                "token_count est requis avant de refermer la trace : le "
-                "contrat déployé l'exige et le serveur ne compte rien sur "
-                "cette route (`token_count_source: \"caller_declared\"`). "
-                "Appeler record(token_count=...) avec la valeur rendue par "
-                "le fournisseur, ou construire la trace avec submit=False "
-                "pour n'émettre aucune requête."
+                "token_count is required before closing the trace: the "
+                "deployed contract requires it and the server counts nothing "
+                "on this route (`token_count_source: \"caller_declared\"`). "
+                "Call record(token_count=...) with the value returned by "
+                "the provider, or build the trace with submit=False "
+                "to send no request."
             )
         if self._elapsed_ms is None:
             raise ConfigurationError(
-                "la trace n'a jamais été ouverte : utiliser "
-                "`with client.trace(...) as t:` pour que la latence soit "
-                "mesurée au lieu d'être supposée."
+                "the trace was never opened: use "
+                "`with client.trace(...) as t:` so that latency is "
+                "measured instead of assumed."
             )
 
         metadata = dict(self._metadata)

@@ -332,11 +332,11 @@ def test_require_sur_un_champ_absent_le_dit(full_payload):
 
 def test_format_score_ne_leve_jamais(partial_payload, full_payload):
     assert _result(full_payload).format_score("g_score", nd=2) == "0.49"
-    assert _result(partial_payload).format_score("g_score") == "non mesuré"
+    assert _result(partial_payload).format_score("g_score") == "not measured"
     assert (
         _result(partial_payload).format_score("g_score", when_none="n/a") == "n/a"
     )
-    assert _result(full_payload).format_score("chemin.inexistant") == "non mesuré"
+    assert _result(full_payload).format_score("chemin.inexistant") == "not measured"
 
 
 def test_get_distingue_absent_et_nul(partial_payload):

@@ -285,7 +285,7 @@ def test_un_verificateur_absent_ne_rend_aucun_verdict(monkeypatch):
         verify_evidence_archive("archive.zip")
     message = str(exc.value)
     assert "neomundi-evidence-verify" in message
-    assert "ne vérifie pas lui-même" in message
+    assert "does not verify by itself" in message
 
 
 @pytest.mark.parametrize(
@@ -388,7 +388,7 @@ def test_un_delai_depasse_n_est_pas_un_echec_de_verification(monkeypatch):
         raise subprocess.TimeoutExpired(command, 1.0)
 
     monkeypatch.setattr(V.subprocess, "run", _run)
-    with pytest.raises(EvidenceVerifierUnavailable, match="Aucune"):
+    with pytest.raises(EvidenceVerifierUnavailable, match="No verification"):
         verify_evidence_archive("a.zip", timeout=1.0)
 
 

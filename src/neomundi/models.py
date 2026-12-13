@@ -1001,16 +1001,16 @@ class GovernResult:
         """
         if not isinstance(payload, dict):
             raise InvalidResponseError(
-                "La réponse n'est pas un objet JSON.", body=payload
+                "The response is not a JSON object.", body=payload
             )
 
         missing = [b for b in _REQUIRED_BLOCKS if not isinstance(payload.get(b), dict)]
         if missing:
             raise InvalidResponseError(
-                "Bloc(s) requis absent(s) ou non conforme(s) dans la réponse : "
+                "Required block(s) missing or malformed in the response: "
                 + ", ".join(missing)
-                + ". Le contrat les déclare obligatoires ; leur absence est une "
-                "violation de contrat, pas un signal non mesuré.",
+                + ". The contract declares them mandatory; their absence is a "
+                "contract violation, not an unmeasured signal.",
                 body=payload,
                 request_id=payload.get("request_id")
                 if isinstance(payload.get("request_id"), str)
@@ -1199,7 +1199,7 @@ class GovernResult:
         found, value = _resolve(self.raw, path)
         if not found:
             raise AggregateWithheldError(
-                f"Le champ '{path}' est absent de la réponse.",
+                f"Field '{path}' is absent from the response.",
                 field=path,
                 missing_required_signals=self.missing_required_signals,
                 decision_basis=self.governance.decision_basis,
@@ -1208,18 +1208,18 @@ class GovernResult:
             missing = self.missing_required_signals
             if missing:
                 why = (
-                    "la mesure est incomplète : signal(s) requis non mesuré(s) "
+                    "the measurement is incomplete: required signal(s) not measured "
                     f"({', '.join(missing)})"
                 )
             elif self.governance.decision_basis == "incomplete_measurement":
-                why = "le serveur a déclaré la mesure incomplète"
+                why = "the server declared the measurement incomplete"
             else:
                 why = (
-                    "le serveur a publié null — signal non mesuré, non tenté, "
-                    "ou masqué par le palier commercial"
+                    "the server published null: signal not measured, not attempted, "
+                    "or masked by the commercial tier"
                 )
             raise AggregateWithheldError(
-                f"Le champ '{path}' vaut null : {why}.",
+                f"Field '{path}' is null: {why}.",
                 field=path,
                 missing_required_signals=missing,
                 decision_basis=self.governance.decision_basis,
@@ -1227,7 +1227,7 @@ class GovernResult:
         return value
 
     def format_score(
-        self, path: str, nd: int = 4, when_none: str = "non mesuré"
+        self, path: str, nd: int = 4, when_none: str = "not measured"
     ) -> str:
         """Formate un champ numérique, ou renvoie `when_none`.
 
