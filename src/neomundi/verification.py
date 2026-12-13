@@ -286,18 +286,18 @@ def verify_evidence_archive(
         ConfigurationError: argument invalide.
     """
     if not isinstance(archive_path, str) or not archive_path.strip():
-        raise ConfigurationError("archive_path doit être une chaîne non vide.")
+        raise ConfigurationError("archive_path must be a non-empty string.")
     if not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or timeout <= 0:
-        raise ConfigurationError("timeout doit être un nombre > 0.")
+        raise ConfigurationError("timeout must be a number > 0.")
 
     program = executable or shutil.which(EVIDENCE_COMMAND)
     if not program:
         raise EvidenceVerifierUnavailable(
-            "Le vérificateur Evidence indépendant est absent : la commande "
-            f"`{EVIDENCE_COMMAND}` n'est pas sur le PATH. "
-            "Installer `pip install neomundi-evidence-verify`, puis contrôler "
-            f"l'installation par `{EVIDENCE_COMMAND} doctor`. "
-            "Aucun verdict n'est rendu : ce SDK ne vérifie pas lui-même."
+            "The independent Evidence verifier is missing: the command "
+            f"`{EVIDENCE_COMMAND}` is not on the PATH. "
+            "Install it with `pip install neomundi-evidence-verify`, then check "
+            f"the installation with `{EVIDENCE_COMMAND} doctor`. "
+            "No verdict is returned: this SDK does not verify by itself."
         )
 
     command: List[str] = [program, "verify", archive_path]
@@ -317,13 +317,13 @@ def verify_evidence_archive(
         )
     except FileNotFoundError as exc:
         raise EvidenceVerifierUnavailable(
-            f"`{program}` est introuvable à l'exécution : {exc}."
+            f"`{program}` could not be found at run time: {exc}."
         ) from exc
     except subprocess.TimeoutExpired as exc:
         raise EvidenceVerifierUnavailable(
-            f"Le vérificateur n'a pas répondu en {timeout} s. Aucune "
-            "vérification n'a abouti ; ne pas lire ce délai comme un échec "
-            "de vérification."
+            f"The verifier did not respond within {timeout} s. No "
+            "verification completed; do not read this timeout as a "
+            "verification failure."
         ) from exc
 
     return EvidenceVerification(

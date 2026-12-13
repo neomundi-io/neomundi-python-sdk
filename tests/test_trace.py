@@ -276,7 +276,7 @@ def test_une_trace_jamais_ouverte_refuse_de_supposer_la_latence(full_payload):
     client = make_client(json_responder(full_payload), recorder=recorder)
     with client:
         trace = client.trace(token_count=5)
-        with pytest.raises(ConfigurationError, match="jamais été ouverte"):
+        with pytest.raises(ConfigurationError, match="never opened"):
             trace.close()
     assert recorder.count == 0
 

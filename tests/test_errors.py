@@ -209,7 +209,7 @@ def test_toutes_les_erreurs_api_descendent_de_APIError():
 def test_les_timeouts_levent_TimeoutError(exc):
     with pytest.raises(TimeoutError) as caught:
         _call(raising_responder(exc))
-    assert "ne pas la rejouer" in str(caught.value)
+    assert "before replaying it" in str(caught.value)
 
 
 @pytest.mark.parametrize(

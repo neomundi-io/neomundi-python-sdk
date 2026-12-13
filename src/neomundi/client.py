@@ -103,9 +103,9 @@ class NeoMundiClient:
         self._timeout = _coerce_timeout(timeout)
         if not isinstance(retry, RetryPolicy):
             raise ConfigurationError(
-                "retry doit être une RetryPolicy. Activer des réessais sur une "
-                "route non idempotente est une décision explicite : construire "
-                "RetryPolicy(max_attempts=...) plutôt que de passer un booléen."
+                "retry must be a RetryPolicy. Enabling retries on a "
+                "non-idempotent route is an explicit decision: build "
+                "RetryPolicy(max_attempts=...) instead of passing a boolean."
             )
         self._retry = retry
 
@@ -350,7 +350,7 @@ class NeoMundiClient:
         n'émet pas.
         """
         if not isinstance(request_id, str) or not request_id.strip():
-            raise ConfigurationError("request_id doit être une chaîne non vide.")
+            raise ConfigurationError("request_id must be a non-empty string.")
         path = RGC_VERIFY_PATH.format(request_id=request_id.strip())
         response = self._request("GET", path, None, tolerated_statuses=(404,))
         return ContractVerification.from_payload(
@@ -371,10 +371,10 @@ class NeoMundiClient:
         `valid is None` et une empreinte simplement *recalculée*.
         """
         if not isinstance(audit_trail_id, str) or not audit_trail_id.strip():
-            raise ConfigurationError("audit_trail_id doit être une chaîne non vide.")
+            raise ConfigurationError("audit_trail_id must be a non-empty string.")
         if sha256 is not None and (not isinstance(sha256, str) or not sha256.strip()):
             raise ConfigurationError(
-                "sha256 doit être une chaîne non vide, ou être omis."
+                "sha256 must be a non-empty string, or omitted."
             )
         path = AUDIT_VERIFY_PATH.format(audit_trail_id=audit_trail_id.strip())
         if sha256:
@@ -461,13 +461,13 @@ class NeoMundiClient:
                 # JAMAIS réessayé, quelle que soit la politique : la
                 # requête a peut-être été exécutée et facturée.
                 raise TimeoutError(
-                    f"Délai dépassé sur {method} {path} : {type(exc).__name__}. "
-                    "La requête a peut-être été traitée par le serveur — ne pas "
-                    "la rejouer sans avoir vérifié si l'observation existe."
+                    f"Timeout on {method} {path}: {type(exc).__name__}. "
+                    "The server may have processed the request: check whether "
+                    "the observation exists before replaying it."
                 ) from exc
             except httpx.HTTPError as exc:
                 raise NetworkError(
-                    f"Échec de transport sur {method} {path} : "
+                    f"Transport failure on {method} {path}: "
                     f"{type(exc).__name__}: {exc}"
                 ) from exc
 
@@ -537,21 +537,21 @@ def _build_request_body(
 
     if token_count is not None:
         if isinstance(token_count, bool) or not isinstance(token_count, int):
-            raise ConfigurationError("token_count doit être un entier.")
+            raise ConfigurationError("token_count must be an integer.")
         if token_count < 0:
-            raise ConfigurationError("token_count doit être >= 0.")
+            raise ConfigurationError("token_count must be >= 0.")
         raw_metrics["token_count"] = token_count
 
     if latency_ms is not None:
         if isinstance(latency_ms, bool) or not isinstance(latency_ms, (int, float)):
-            raise ConfigurationError("latency_ms doit être un nombre.")
+            raise ConfigurationError("latency_ms must be a number.")
         if not math.isfinite(latency_ms) or latency_ms < 0:
-            raise ConfigurationError("latency_ms doit être >= 0.")
+            raise ConfigurationError("latency_ms must be >= 0.")
         raw_metrics["latency_ms"] = float(latency_ms)
 
     if cost is not None:
         if isinstance(cost, bool) or not isinstance(cost, (int, float)) or not math.isfinite(cost) or cost < 0:
-            raise ConfigurationError("cost doit être un nombre >= 0.")
+            raise ConfigurationError("cost must be a number >= 0.")
         raw_metrics["cost"] = float(cost)
 
     if semantic_risk is not None:
@@ -560,7 +560,7 @@ def _build_request_body(
             or not isinstance(semantic_risk, (int, float))
             or not 0.0 <= semantic_risk <= 1.0
         ):
-            raise ConfigurationError("semantic_risk doit être un nombre dans [0, 1].")
+            raise ConfigurationError("semantic_risk must be a number in [0, 1].")
         raw_metrics["semantic_risk"] = float(semantic_risk)
 
     for name, value in (
@@ -570,12 +570,12 @@ def _build_request_body(
         if value is None:
             continue
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-            raise ConfigurationError(f"{name} doit être un entier >= 0.")
+            raise ConfigurationError(f"{name} must be an integer >= 0.")
         raw_metrics[name] = value
 
     if model_name is not None:
         if not isinstance(model_name, str) or not model_name:
-            raise ConfigurationError("model_name doit être une chaîne non vide.")
+            raise ConfigurationError("model_name must be a non-empty string.")
         raw_metrics["model_name"] = model_name
 
     body: Dict[str, Any] = {
@@ -586,11 +586,11 @@ def _build_request_body(
 
     if llm_response is not None:
         if not isinstance(llm_response, str):
-            raise ConfigurationError("llm_response doit être une chaîne.")
+            raise ConfigurationError("llm_response must be a string.")
         body["llm_response"] = llm_response
     if llm_prompt is not None:
         if not isinstance(llm_prompt, str):
-            raise ConfigurationError("llm_prompt doit être une chaîne.")
+            raise ConfigurationError("llm_prompt must be a string.")
         body["llm_prompt"] = llm_prompt
     if rag_context is not None:
         body["rag_context"] = list(rag_context)
@@ -631,7 +631,7 @@ def _parse_govern_response(response: httpx.Response) -> GovernResult:
         payload = response.json()
     except (json.JSONDecodeError, ValueError) as exc:
         raise InvalidResponseError(
-            "Le corps de la réponse n'est pas du JSON valide "
+            "The response body is not valid JSON "
             f"({type(exc).__name__}).",
             body=_safe_text(response),
             status_code=response.status_code,
@@ -692,7 +692,7 @@ def _build_api_error(response: httpx.Response) -> Exception:
         # compris celles dont le corps ne le porte pas.
         request_id = response.headers.get("X-Request-ID")
 
-    message = _error_message(detail) or f"Le serveur a répondu HTTP {status}."
+    message = _error_message(detail) or f"The server responded HTTP {status}."
 
     return cls(
         message,
@@ -728,7 +728,7 @@ def _safe_text(response: httpx.Response) -> str:
     try:
         return response.text[:2000]
     except Exception:  # pragma: no cover - corps illisible
-        return "<corps illisible>"
+        return "<unreadable body>"
 
 
 # ---------------------------------------------------------------------
@@ -737,14 +737,14 @@ def _safe_text(response: httpx.Response) -> str:
 
 def _validate_api_key(api_key: str) -> str:
     if not isinstance(api_key, str) or not api_key.strip():
-        raise ConfigurationError("api_key est requis et doit être une chaîne non vide.")
+        raise ConfigurationError("api_key is required and must be a non-empty string.")
     key = api_key.strip()
     if not any(key.startswith(p) for p in KEY_PREFIXES):
         raise ConfigurationError(
-            "Format de api_key invalide. Préfixes attendus : "
+            "Invalid api_key format. Expected prefixes: "
             + ", ".join(KEY_PREFIXES)
-            + ". Vérifié localement pour qu'une clé invalide ne consomme pas "
-            "un appel, ni un quota."
+            + ". Checked locally so that an invalid key consumes no call "
+            "and no quota."
         )
     return key
 
@@ -752,12 +752,12 @@ def _validate_api_key(api_key: str) -> str:
 def _validate_base_url(base_url: str) -> str:
     if not isinstance(base_url, str) or not base_url.strip():
         raise ConfigurationError(
-            "base_url est requis. Le SDK ne suppose aucun hôte par défaut, "
-            "afin qu'aucun appel ne parte vers un environnement non choisi."
+            "base_url is required. The SDK assumes no default host, "
+            "so every call goes to the environment you chose."
         )
     url = base_url.strip().rstrip("/")
     if not url.startswith(("http://", "https://")):
-        raise ConfigurationError("base_url doit commencer par http:// ou https://.")
+        raise ConfigurationError("base_url must start with http:// or https://.")
     return url
 
 
@@ -767,9 +767,9 @@ def _coerce_timeout(timeout: "httpx.Timeout | float | None") -> httpx.Timeout:
     if isinstance(timeout, httpx.Timeout):
         return timeout
     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
-        raise ConfigurationError("timeout doit être un nombre ou un httpx.Timeout.")
+        raise ConfigurationError("timeout must be a number or an httpx.Timeout.")
     if not math.isfinite(timeout) or timeout <= 0:
-        raise ConfigurationError("timeout doit être > 0.")
+        raise ConfigurationError("timeout must be > 0.")
     return httpx.Timeout(float(timeout))
 
 
