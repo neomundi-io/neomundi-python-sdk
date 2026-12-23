@@ -5,6 +5,13 @@ Versionnement sémantique.
 
 ---
 
+## À paraître
+
+- Le client exige HTTPS hors de localhost, 127.0.0.1 et [::1]. Les appels
+  REST utilisent toujours l’adresse demandée et refusent les redirections,
+  même avec un client HTTP externe.
+- Les deux guides proposent un premier appel avec l’adresse de l’API hébergée.
+
 ## [2.3.0] — 2026-12-13
 
 ### Modifié

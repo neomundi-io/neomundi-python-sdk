@@ -53,6 +53,35 @@ The SDK is licensed under [Apache-2.0](LICENSE) (see the
 is a commercial, metered service; [get a key](https://controltower.neomundi.io/welcome)
 with 500 free observations.
 
+## Make your first measurement
+
+The hosted API is `https://api.neomundi.io`. Set `NEOMUNDI_BASE_URL` to this
+value for the other examples. Use HTTPS for remote servers. Local tests can
+also use HTTP on `localhost`, `127.0.0.1` or `[::1]`.
+
+Run this in a Python terminal with your Control Tower key. It sends one
+observation with sample data, uses your measurement quota and does not call
+an AI provider. The key stays out of your command history.
+
+```python
+from getpass import getpass
+from neomundi import NeoMundiClient
+
+with NeoMundiClient(
+    base_url="https://api.neomundi.io",
+    api_key=getpass("Control Tower API key: "),
+) as client:
+    result = client.govern(
+        llm_prompt="What is the capital of France?",
+        llm_response="Paris.",
+    )
+    print(result.request_id, result.audit.measurement_version)
+```
+
+Keep the request ID to find the observation in Control Tower. It identifies
+the measurement. A signed contract is a separate artifact and is required
+for signature verification.
+
 ## TRACE
 
 ```python

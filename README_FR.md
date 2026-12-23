@@ -55,6 +55,37 @@ service commercial facturé à l'usage ;
 [créez une clé](https://controltower.neomundi.io/welcome) avec 500 observations
 offertes.
 
+## Faire une première mesure
+
+L’adresse de l’API hébergée est `https://api.neomundi.io`. Pour les exemples
+suivants, donnez cette valeur à `NEOMUNDI_BASE_URL`. Utilisez HTTPS pour les
+serveurs distants. En local, HTTP est aussi accepté sur `localhost`,
+`127.0.0.1` ou `[::1]`.
+
+Exécutez cet exemple dans un terminal Python avec votre clé Control Tower.
+Il envoie une observation avec des données d’exemple et consomme une unité
+de votre quota, sans appeler de fournisseur d’IA. Votre clé reste hors de
+l’historique des commandes.
+
+```python
+from getpass import getpass
+from neomundi import NeoMundiClient
+
+with NeoMundiClient(
+    base_url="https://api.neomundi.io",
+    api_key=getpass("Clé API Control Tower : "),
+) as client:
+    result = client.govern(
+        llm_prompt="Quelle est la capitale de la France ?",
+        llm_response="Paris.",
+    )
+    print(result.request_id, result.audit.measurement_version)
+```
+
+Gardez l’identifiant affiché pour retrouver l’observation dans Control Tower.
+Pour vérifier une signature, il faut aussi disposer du contrat signé associé
+à cette mesure.
+
 ## TRACE
 
 ```python

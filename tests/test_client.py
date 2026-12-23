@@ -55,6 +55,49 @@ def test_une_base_url_invalide_est_refusee(bad_url):
         NeoMundiClient(api_key=TEST_API_KEY, base_url=bad_url)
 
 
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://example.invalid", "http://localhost.example.invalid",
+        "http://127.0.0.1@example.invalid", "http://example.invalid@localhost",
+        "http://0.0.0.0", "http://[::]", "https:///v1", "https://example.invalid:bad",
+        "https://demo:secret@example.invalid", "https://example.invalid?key=secret",
+        "https://example.invalid/#secret", "https://example.invalid\\@localhost",
+    ],
+)
+def test_refuse_les_destinations_ambigues_ou_en_clair(url):
+    with pytest.raises(ConfigurationError) as error:
+        NeoMundiClient(api_key=TEST_API_KEY, base_url=url)
+    assert "secret" not in str(error.value)
+
+
+@pytest.mark.parametrize("host", ["localhost", "127.0.0.1", "[::1]"])
+def test_http_local_reste_disponible(host):
+    url = f"http://{host}:8000/prefix"
+    with NeoMundiClient(api_key=TEST_API_KEY, base_url=url + "/") as client:
+        assert client.base_url == url
+
+
+def test_transport_externe_respecte_la_destination_et_refuse_les_redirections():
+    seen = []
+
+    def redirect(request):
+        seen.append(str(request.url))
+        return httpx.Response(307, headers={"Location": "http://elsewhere.invalid/"})
+
+    with httpx.Client(
+        base_url="http://other.invalid", transport=httpx.MockTransport(redirect),
+        follow_redirects=True,
+    ) as external:
+        with NeoMundiClient(
+            api_key=TEST_API_KEY, base_url=TEST_BASE_URL + "/api", http_client=external,
+        ) as client:
+            with pytest.raises(neomundi.APIError) as exc:
+                client.govern(token_count=20, latency_ms=80.0)
+    assert exc.value.status_code == 307
+    assert seen == [TEST_BASE_URL + "/api/v1/govern"]
+
+
 def test_aucune_base_url_par_defaut_n_est_supposee():
     """Le SDK ne doit jamais choisir un environnement à la place de l'appelant."""
     with pytest.raises(TypeError):

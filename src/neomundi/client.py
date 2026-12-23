@@ -453,9 +453,10 @@ class NeoMundiClient:
             try:
                 response = self._client.request(
                     method,
-                    path,
+                    self._base_url + path,
                     json=body,
                     headers=self._headers,
+                    follow_redirects=False,
                 )
             except httpx.TimeoutException as exc:
                 # JAMAIS réessayé, quelle que soit la politique : la
@@ -471,7 +472,7 @@ class NeoMundiClient:
                     f"{type(exc).__name__}: {exc}"
                 ) from exc
 
-            if response.status_code < 400:
+            if 200 <= response.status_code < 300:
                 return response
             if response.status_code in tolerated_statuses:
                 return response
@@ -756,8 +757,22 @@ def _validate_base_url(base_url: str) -> str:
             "so every call goes to the environment you chose."
         )
     url = base_url.strip().rstrip("/")
-    if not url.startswith(("http://", "https://")):
-        raise ConfigurationError("base_url must start with http:// or https://.")
+    # Validate with the same parser used for transport. Never echo a URL
+    # that might contain credentials or a token in the query string.
+    try:
+        parsed = httpx.URL(url)
+    except (httpx.InvalidURL, ValueError, UnicodeError):
+        raise ConfigurationError("Invalid API base URL.") from None
+    if (
+        not parsed.host
+        or parsed.scheme not in ("http", "https")
+        or parsed.userinfo
+        or any(c in url for c in ("?", "#", "\\"))
+        or any(c.isspace() for c in url)
+    ):
+        raise ConfigurationError("Use an HTTP(S) API base URL without credentials, query or fragment.")
+    if parsed.scheme == "http" and parsed.host not in ("localhost", "127.0.0.1", "::1"):
+        raise ConfigurationError("HTTPS is required outside localhost, 127.0.0.1 and [::1].")
     return url
 
 

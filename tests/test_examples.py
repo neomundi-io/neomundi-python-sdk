@@ -29,6 +29,33 @@ RUNNABLE = [
 ]
 
 
+@pytest.mark.parametrize("filename", ["README.md", "README_FR.md"])
+def test_premiere_mesure_documentee(filename, monkeypatch, full_payload):
+    """Run the actual quickstart with dummy input and no network access."""
+    import getpass
+    import re
+
+    import httpx
+    from conftest import TEST_API_KEY
+
+    doc = (EXAMPLES.parent / filename).read_text(encoding="utf-8")
+    snippets = re.findall(r"```python\n(.*?)\n```", doc, re.S)
+    sample, = [code for code in snippets if "from getpass import getpass" in code]
+    sent = []
+
+    def respond(self, request, **kwargs):
+        sent.append(request)
+        return httpx.Response(200, json=full_payload, request=request)
+
+    monkeypatch.setattr(getpass, "getpass", lambda _: TEST_API_KEY)
+    monkeypatch.setattr(httpx.Client, "send", respond)
+    exec(compile(sample, filename, "exec"), {})
+    assert len(sent) == 1
+    assert sent[0].method == "POST"
+    assert str(sent[0].url) == "https://api.neomundi.io/v1/govern"
+    assert sent[0].headers["x-api-key"] == TEST_API_KEY
+
+
 @pytest.mark.parametrize("name", RUNNABLE)
 def test_l_exemple_s_execute_et_sort_en_zero(name):
     result = subprocess.run(
