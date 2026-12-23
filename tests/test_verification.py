@@ -20,11 +20,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from conftest import RequestRecorder, make_client
+from conftest import TEST_API_KEY, RequestRecorder, make_client
 from neomundi import (
     APIError,
     ConfigurationError,
     EvidenceVerifierUnavailable,
+    NeoMundiClient,
     verify_evidence_archive,
 )
 from neomundi import verification as V
@@ -78,6 +79,55 @@ def test_un_contrat_rgc_valide_est_rapporte_avec_ses_deux_controles():
     assert recorder.last.method == "GET"
     # Une requête GET de vérification ne porte aucun corps.
     assert not recorder.last.content
+
+
+@pytest.mark.parametrize("route", ["contract", "audit"])
+def test_public_verification_omits_shared_credentials(route):
+    recorder = RequestRecorder()
+    with httpx.Client(
+        transport=httpx.MockTransport(_handler({}, status=404, recorder=recorder)),
+        headers={"X-API-Key": TEST_API_KEY, "Authorization": "Bearer example"},
+        cookies={"session": "example"},
+        auth=("example", "example"),
+        follow_redirects=True,
+    ) as shared:
+        with NeoMundiClient(
+            api_key=TEST_API_KEY, base_url="https://example.invalid", http_client=shared
+        ) as client:
+            if route == "contract":
+                client.verify(REQUEST_ID)
+            else:
+                client.verify_audit_certificate("AT-2026-0001")
+        assert shared.headers["x-api-key"] == TEST_API_KEY
+        assert shared.cookies["session"] == "example"
+    assert recorder.count == 1
+    for name in ("X-API-Key", "Authorization", "Cookie"):
+        assert name not in recorder.last.headers
+
+
+@pytest.mark.parametrize(
+    "change,reason",
+    [
+        ({"request_id": "unrelated"}, "receipt_request_id_missing_or_different"),
+        ({"request_id": None}, "receipt_request_id_missing_or_different"),
+        ({"signature_valid": None}, "incomplete_or_inconsistent_receipt"),
+        ({"signature_valid": 1}, "incomplete_or_inconsistent_receipt"),
+        ({"payload_hash_match": False}, "incomplete_or_inconsistent_receipt"),
+    ],
+)
+def test_inconsistent_receipt_has_no_verdict(change, reason):
+    payload = {
+        "request_id": REQUEST_ID,
+        "valid": True,
+        "payload_hash_match": True,
+        "signature_valid": True,
+        **change,
+    }
+    with make_client(_handler(payload)) as client:
+        verdict = client.verify(REQUEST_ID)
+    assert verdict.valid is None
+    assert verdict.reason == reason
+    assert verdict.raw == payload
 
 
 def test_une_signature_invalide_est_un_echec_de_verification():

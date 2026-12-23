@@ -333,11 +333,10 @@ class NeoMundiClient:
     def verify(self, request_id: str) -> ContractVerification:
         """Vérifie le contrat RGC signé d'une observation.
 
-        `GET /v1/rgc/verify/{request_id}` : le serveur recalcule
-        l'empreinte canonique depuis le journal source **et** vérifie la
-        signature JWS, au lieu de faire confiance aux valeurs stockées.
-        Route **publique et non facturée** ; la clé du client est
-        transmise mais n'est pas requise.
+        `GET /v1/rgc/verify/{request_id}` contrôle l'empreinte et la
+        signature du contrat enregistré. Le résultat brut précise la source
+        vérifiée dans `verified_against` si le serveur la fournit.
+        Cette route publique est appelée sans la clé du client.
 
         Ce que cela établit : l'enregistrement a bien été émis par cette
         plateforme et n'a pas été altéré depuis. Ce que cela n'établit
@@ -345,14 +344,14 @@ class NeoMundiClient:
 
         Un 404 — aucun contrat RGC émis pour cette observation — rend
         `valid is None`, **pas** `False` : il n'y a rien à vérifier.
-        L'émission d'un contrat est un appel distinct, réservé au palier
-        TIER_03 (`POST /v1/rgc/contracts/{request_id}`), que ce SDK
-        n'émet pas.
+        L'émission d'un contrat est un appel distinct pour les comptes
+        éligibles (`POST /v1/rgc/contracts/{request_id}`). Cette méthode
+        ne crée pas de contrat.
         """
         if not isinstance(request_id, str) or not request_id.strip():
             raise ConfigurationError("request_id must be a non-empty string.")
         path = RGC_VERIFY_PATH.format(request_id=request_id.strip())
-        response = self._request("GET", path, None, tolerated_statuses=(404,))
+        response = self._request("GET", path, None, public=True, tolerated_statuses=(404,))
         return ContractVerification.from_payload(
             request_id.strip(), _json_or_none(response), response.status_code
         )
@@ -379,7 +378,7 @@ class NeoMundiClient:
         path = AUDIT_VERIFY_PATH.format(audit_trail_id=audit_trail_id.strip())
         if sha256:
             path = path + "?sha256=" + sha256.strip()
-        response = self._request("GET", path, None, tolerated_statuses=(404,))
+        response = self._request("GET", path, None, public=True, tolerated_statuses=(404,))
         return AuditCertificateVerification.from_payload(
             audit_trail_id.strip(), _json_or_none(response), response.status_code
         )
@@ -434,6 +433,7 @@ class NeoMundiClient:
         path: str,
         body: Optional[Dict[str, Any]],
         *,
+        public: bool = False,
         tolerated_statuses: Tuple[int, ...] = (),
     ) -> httpx.Response:
         """Émet la requête et applique la politique de réessai.
@@ -451,13 +451,23 @@ class NeoMundiClient:
         while True:
             attempt += 1
             try:
-                response = self._client.request(
-                    method,
-                    self._base_url + path,
-                    json=body,
-                    headers=self._headers,
-                    follow_redirects=False,
-                )
+                if public:
+                    # Build separately: a shared client's default headers,
+                    # cookies and authentication belong to private calls.
+                    request = httpx.Request(
+                        method,
+                        self._base_url + path,
+                        headers={k: self._headers[k] for k in ("Accept", "User-Agent")},
+                    )
+                    response = self._client.send(request, auth=None, follow_redirects=False)
+                else:
+                    response = self._client.request(
+                        method,
+                        self._base_url + path,
+                        json=body,
+                        headers=self._headers,
+                        follow_redirects=False,
+                    )
             except httpx.TimeoutException as exc:
                 # JAMAIS réessayé, quelle que soit la politique : la
                 # requête a peut-être été exécutée et facturée.

@@ -1,6 +1,6 @@
 <div align="center">
 
-[![English](https://img.shields.io/badge/EN-English-2563eb?style=flat-square)](README.md) · [![Français](https://img.shields.io/badge/FR-Fran%C3%A7ais-2563eb?style=flat-square)](README_FR.md)
+[![English](https://img.shields.io/badge/EN-English-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-python-sdk/blob/main/README.md) · [![Français](https://img.shields.io/badge/FR-Fran%C3%A7ais-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-python-sdk/blob/main/README_FR.md)
 
 # NeoMundi Python SDK
 
@@ -8,7 +8,7 @@ Instrument your Python application, run your first measurement and verify the re
 
 [![Get an API key — 500 free observations](https://img.shields.io/static/v1?label=API&message=500%20free%20observations&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-[Install](#install) · [First measurement](#measure) · [Verify evidence](#verify) · [Documentation](https://neomundi-python-sdk.readthedocs.io/)
+[Install](#install) · [First measurement](#make-your-first-measurement) · [Verify evidence](#verify) · [Documentation](https://neomundi-python-sdk.readthedocs.io/)
 
 [![Version du SDK Python / Python SDK version on PyPI](https://img.shields.io/pypi/v/neomundi?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi/)
 
@@ -60,8 +60,10 @@ value for the other examples. Use HTTPS for remote servers. Local tests can
 also use HTTP on `localhost`, `127.0.0.1` or `[::1]`.
 
 Run this in a Python terminal with your Control Tower key. It sends one
-observation with sample data, uses your measurement quota and does not call
-an AI provider. The key stays out of your command history.
+observation with sample data and consumes one unit of your quota. No model
+provider key is needed. Measurement services receive the text you submit,
+so avoid sensitive data. Enter the key at the prompt to keep it out of your
+command history.
 
 ```python
 from getpass import getpass
@@ -78,9 +80,11 @@ with NeoMundiClient(
     print(result.request_id, result.audit.measurement_version)
 ```
 
-Keep the request ID to find the observation in Control Tower. It identifies
-the measurement. A signed contract is a separate artifact and is required
-for signature verification.
+The example prints a request ID and a measurement version. A
+`RuntimeWarning` for `3.8.0` means qualification of that version is still
+open. Keep the ID to find the measurement in Control Tower. Avoid repeating
+a submission solely because of this warning. Checking a signature requires
+a contract issued separately for the observation.
 
 ## TRACE
 
@@ -159,21 +163,51 @@ Check `token_count_unit` before comparing two stream observations.
 
 ## VERIFY
 
-**Emission authenticity** — public and unmetered, no API key needed.
+**Issuance check**
+
+For an existing signed contract, save the JSON downloaded from the
+[console](https://controltower.neomundi.io/welcome) as `evidence.json`.
+With SDK 2.3.1, the public check sends neither the SDK key nor the file
+and consumes no observations.
 
 ```python
-verdict = client.verify(result.request_id)
-verdict.valid                 # True / False, or None when no RGC contract was emitted
-verdict.payload_hash_match    # canonical hash, recomputed server-side from the source log
-verdict.signature_valid       # Ed25519 JWS signature
+import json
+from pathlib import Path
 
-cert = client.verify_audit_certificate("AT-2026-0001", sha256=printed_on_the_pdf)
-cert.valid                    # compared against the digest printed on the document
+def check_receipt(client, filename):
+    contract = json.loads(Path(filename).read_text(encoding="utf-8"))
+    request_id = contract["identity"]["request_id"]
+    digest = contract["integrity"]["payload_hash"]
+    receipt = client.verify(request_id)
+    matches = (
+        receipt.valid is True
+        and receipt.signature_valid is True
+        and receipt.payload_hash_match is True
+        and receipt.raw.get("request_id") == request_id
+        and isinstance(digest, str) and len(digest) == 64
+        and receipt.raw.get("payload_hash") == digest
+        and receipt.raw.get("stored_payload") == "available"
+        and receipt.raw.get("verified_against") == "stored_signed_payload"
+    )
+    return receipt, matches
 ```
 
-`valid` is tri-state: `True` and `False` are verdicts, `None` means there was
-nothing to check. For audit certificates, pass the `sha256` printed on the
-holder's document to get a verdict.
+Define the function above before running the first example. Inside the
+client’s `with` block, replace the `govern` call and the `print` line with
+these two lines.
+
+```python
+    verdict, matches = check_receipt(client, "evidence.json")
+    print(verdict.valid, verdict.reason, matches)
+```
+
+`verdict.valid` is `True`, `False` or `None` for a missing contract or an
+unusable receipt. A match links the ID and digest in your export to a
+valid stored contract. This check does not rehash the local file or
+certify the accuracy of the answer.
+
+For an audit certificate, pass the `sha256` printed on the PDF to
+`client.verify_audit_certificate(audit_trail_id, sha256=printed_digest)`.
 
 **Archive integrity** — delegated to the independent Evidence verifier.
 
@@ -195,6 +229,11 @@ as-is. To replay the published conformance corpus, clone the
 [Evidence Gateway](https://github.com/neomundi-io/neomundi-evidence-gateway).
 
 ## Qualification
+
+- On 2026-12-23 the English and French quickstarts each returned five
+  measured signals and a confirmed observation on `3.8.0`. The public
+  check also matched an existing signed contract. Full qualification
+  of this version, including streaming, remains open.
 
 - **Live-qualified against production at measurement version `3.5.0`
   on 2026-11-26**: REST (four calls covering every runtime-metric combination)

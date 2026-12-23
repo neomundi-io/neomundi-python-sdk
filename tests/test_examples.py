@@ -56,6 +56,47 @@ def test_premiere_mesure_documentee(filename, monkeypatch, full_payload):
     assert sent[0].headers["x-api-key"] == TEST_API_KEY
 
 
+@pytest.mark.parametrize("filename", ["README.md", "README_FR.md"])
+@pytest.mark.parametrize("kind", ["match", "different", "unknown", "absent"])
+def test_documented_receipt_check(filename, kind, tmp_path):
+    import json
+    import re
+
+    import httpx
+    from conftest import make_client
+
+    doc = (EXAMPLES.parent / filename).read_text(encoding="utf-8")
+    blocks = re.findall(r"```python\n(.*?)\n```", doc, re.S)
+    code, = [b for b in blocks if "def check_receipt" in b]
+    ns = {}
+    exec(compile(code, filename, "exec"), ns)
+    path = tmp_path / "contract.json"
+    contract = {"identity": {"request_id": "id-1"}, "integrity": {"payload_hash": "a" * 64}}
+    path.write_text(json.dumps(contract), encoding="utf-8")
+
+    def handler(request):
+        assert request.method == "GET"
+        assert request.url.path == "/v1/rgc/verify/id-1"
+        assert not request.content
+        assert "x-api-key" not in request.headers
+        if kind == "absent":
+            return httpx.Response(404, json={})
+        return httpx.Response(200, json={
+            "request_id": "id-1",
+            "valid": True,
+            "payload_hash": ("b" if kind == "different" else "a") * 64,
+            "stored_payload": "available",
+            "verified_against": "stored_signed_payload",
+            "signature_valid": None if kind == "unknown" else True,
+            "payload_hash_match": True,
+        })
+
+    with make_client(handler) as client:
+        receipt, matches = ns["check_receipt"](client, path)
+    assert matches is (kind == "match")
+    assert receipt.valid is (None if kind in {"absent", "unknown"} else True)
+
+
 @pytest.mark.parametrize("name", RUNNABLE)
 def test_l_exemple_s_execute_et_sort_en_zero(name):
     result = subprocess.run(
