@@ -4,8 +4,8 @@ name: CI
 # Aucun appel vers une API NeoMundi : tous les tests passent par
 # httpx.MockTransport et les exemples pointent sur example.invalid
 # (domaine reserve RFC 2606, dont la resolution DNS echoue toujours).
-# Aucune publication PyPI : le classificateur `Private :: Do Not Upload`
-# de pyproject.toml fait refuser tout envoi par l'index.
+# CI builds and audits the archives. Publishing requires the separate
+# manually approved release workflow.
 
 on:
   push:
@@ -107,7 +107,7 @@ jobs:
           import neomundi, pathlib
           print('imported from:', neomundi.__file__)
           assert 'site-packages' in neomundi.__file__, 'not the installed copy'
-          assert neomundi.__version__ == '2.3.0'
+          assert neomundi.__version__ == '2.3.1'
           from importlib.metadata import distribution
           assert distribution('neomundi').metadata['Name'] == 'neomundi'
           assert neomundi.API_CONTRACT['measurement_version'] == '3.3.0'

@@ -84,11 +84,9 @@ class ContractVerification:
       JWS valide ;
     * `False` — l'une des deux a échoué, ou le journal source n'est plus
       lisible : `reason` le nomme ;
-    * `None` — **aucune vérification n'a eu lieu** parce qu'aucun contrat
-      RGC n'a été émis pour cette observation (404). Ce n'est pas un
-      échec de vérification : c'est l'absence d'objet à vérifier. Les
-      confondre ferait passer « jamais signé » pour « signature
-      invalide ».
+    * `None` — aucun verdict exploitable. Le contrat peut être absent
+      (404), le reçu incomplet ou lié à une autre observation.
+      Consulter `reason` et `raw` pour identifier la cause.
     """
 
     request_id: str
@@ -127,7 +125,28 @@ class ContractVerification:
                 http_status=404,
                 raw=dict(payload),
             )
+        if payload.get("request_id") != request_id:
+            return cls(
+                request_id=request_id,
+                valid=None,
+                reason="receipt_request_id_missing_or_different",
+                http_status=status_code,
+                raw=dict(payload),
+            )
         valid = payload.get("valid")
+        if valid is True and (
+            payload.get("payload_hash_match") is not True
+            or payload.get("signature_valid") is not True
+        ):
+            return cls(
+                request_id=request_id,
+                valid=None,
+                reason="incomplete_or_inconsistent_receipt",
+                payload_hash_match=_opt_bool(payload, "payload_hash_match"),
+                signature_valid=_opt_bool(payload, "signature_valid"),
+                http_status=status_code,
+                raw=dict(payload),
+            )
         return cls(
             request_id=request_id,
             valid=valid if isinstance(valid, bool) else None,

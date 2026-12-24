@@ -71,6 +71,10 @@ def check_archive(path: Path) -> None:
                 if member.isfile():
                     assert member.size < MAX_FILE_SIZE, f"Oversized file: {member.name}"
             names = [m.name for m in members]
+            for guide in ("README.md", "README_FR.md"):
+                assert any(n.count("/") == 1 and n.endswith("/" + guide) for n in names), (
+                    f"Missing quickstart in source distribution: {guide}"
+                )
             assert any(n.endswith("/LICENSE") for n in names), "Licence missing from sdist"
             assert any(n.endswith("/src/neomundi/__init__.py") for n in names), "SDK missing from sdist"
     else:

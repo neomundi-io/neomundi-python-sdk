@@ -5,6 +5,17 @@ Versionnement sémantique.
 
 ---
 
+## [2.3.1] — À paraître
+
+- Les deux routes de vérification publique reçoivent une requête sans clé
+  du SDK, sans cookies et sans authentification héritée du client HTTP.
+- Un reçu de contrat pour un autre identifiant, ou un succès aux contrôles
+  incomplets, donne un verdict inconnu. Le reçu brut reste accessible.
+- Le client exige HTTPS hors de localhost, 127.0.0.1 et [::1]. Les appels
+  REST utilisent toujours l’adresse demandée et refusent les redirections,
+  même avec un client HTTP externe.
+- Les deux guides proposent un premier appel avec l’adresse de l’API hébergée.
+
 ## [2.3.0] — 2026-12-13
 
 ### Modifié

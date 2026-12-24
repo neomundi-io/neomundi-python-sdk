@@ -1,6 +1,6 @@
 <div align="center">
 
-[![Français](https://img.shields.io/badge/FR-Fran%C3%A7ais-2563eb?style=flat-square)](README_FR.md) · [![English](https://img.shields.io/badge/EN-English-2563eb?style=flat-square)](README.md)
+[![Français](https://img.shields.io/badge/FR-Fran%C3%A7ais-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-python-sdk/blob/main/README_FR.md) · [![English](https://img.shields.io/badge/EN-English-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-python-sdk/blob/main/README.md)
 
 # SDK Python NeoMundi
 
@@ -8,7 +8,7 @@ Instrumentez votre application Python, lancez une première mesure et vérifiez 
 
 [![Créer une clé API — 500 observations offertes](https://img.shields.io/static/v1?label=API&message=500%20observations%20offertes&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-[Installation](#install) · [Première mesure](#measure) · [Vérifier les preuves](#verify) · [Documentation](https://neomundi-python-sdk.readthedocs.io/)
+[Installation](#install) · [Première mesure](#faire-une-première-mesure) · [Vérifier les preuves](#verify) · [Documentation](https://neomundi-python-sdk.readthedocs.io/)
 
 [![Version du SDK Python / Python SDK version on PyPI](https://img.shields.io/pypi/v/neomundi?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi/)
 
@@ -54,6 +54,41 @@ Le SDK est sous [Apache-2.0](LICENSE) (voir les
 service commercial facturé à l'usage ;
 [créez une clé](https://controltower.neomundi.io/welcome) avec 500 observations
 offertes.
+
+## Faire une première mesure
+
+L’adresse de l’API hébergée est `https://api.neomundi.io`. Pour les exemples
+suivants, donnez cette valeur à `NEOMUNDI_BASE_URL`. Utilisez HTTPS pour les
+serveurs distants. En local, HTTP est aussi accepté sur `localhost`,
+`127.0.0.1` ou `[::1]`.
+
+Exécutez cet exemple dans un terminal Python avec votre clé Control Tower.
+Il envoie une observation avec des données d’exemple et consomme une unité
+de votre quota. Vous n’avez besoin d’aucune clé de fournisseur d’IA.
+Les services de mesure reçoivent les textes soumis. Évitez les données
+sensibles. Saisissez votre clé à l’invite pour la garder hors de l’historique.
+
+```python
+from getpass import getpass
+from neomundi import NeoMundiClient
+
+with NeoMundiClient(
+    base_url="https://api.neomundi.io",
+    api_key=getpass("Clé API Control Tower : "),
+) as client:
+    result = client.govern(
+        llm_prompt="Quelle est la capitale de la France ?",
+        llm_response="Paris.",
+    )
+    print(result.request_id, result.audit.measurement_version)
+```
+
+Le premier appel affiche un identifiant et la version de mesure. Si vous
+voyez un `RuntimeWarning` pour `3.8.0`, la qualification de cette version
+est encore ouverte. Gardez l’identifiant affiché pour retrouver la mesure
+dans Control Tower. Un avertissement seul ne justifie pas un nouvel envoi.
+Pour vérifier une signature, il faut aussi disposer du contrat signé associé
+à cette mesure.
 
 ## TRACE
 
@@ -132,21 +167,50 @@ Lisez `token_count_unit` avant de comparer deux observations de flux.
 
 ## VERIFY
 
-**Authenticité d'émission** — publique et non facturée, sans clé d'API.
+**Authenticité de l’émission**
+
+Pour un contrat déjà signé, enregistrez le JSON téléchargé depuis la
+[console](https://controltower.neomundi.io/welcome) sous `preuve.json`.
+Avec le SDK 2.3.1, le contrôle public ne transmet ni la clé du SDK ni le
+fichier et ne consomme aucune observation.
 
 ```python
-verdict = client.verify(result.request_id)
-verdict.valid                 # True / False, ou None si aucun contrat RGC n'a ete emis
-verdict.payload_hash_match    # empreinte canonique, recalculee cote serveur depuis le journal source
-verdict.signature_valid       # signature JWS Ed25519
+import json
+from pathlib import Path
 
-cert = client.verify_audit_certificate("AT-2026-0001", sha256=celui_imprime_sur_le_pdf)
-cert.valid                    # compare a l'empreinte imprimee sur le document
+def check_receipt(client, filename):
+    contract = json.loads(Path(filename).read_text(encoding="utf-8"))
+    request_id = contract["identity"]["request_id"]
+    digest = contract["integrity"]["payload_hash"]
+    receipt = client.verify(request_id)
+    matches = (
+        receipt.valid is True
+        and receipt.signature_valid is True
+        and receipt.payload_hash_match is True
+        and receipt.raw.get("request_id") == request_id
+        and isinstance(digest, str) and len(digest) == 64
+        and receipt.raw.get("payload_hash") == digest
+        and receipt.raw.get("stored_payload") == "available"
+        and receipt.raw.get("verified_against") == "stored_signed_payload"
+    )
+    return receipt, matches
 ```
 
-`valid` est tri-état : `True` et `False` sont des verdicts, `None` signifie
-qu'il n'y avait rien à contrôler. Pour un certificat d'audit, passez le
-`sha256` imprimé sur le document du porteur pour obtenir un verdict.
+Définissez cette fonction avant le premier exemple, puis remplacez l’appel à
+`govern` et la ligne `print` par ces deux lignes dans le bloc `with` du client.
+
+```python
+    verdict, correspondance = check_receipt(client, "preuve.json")
+    print(verdict.valid, verdict.reason, correspondance)
+```
+
+`verdict.valid` vaut `True`, `False` ou `None` si le contrat est absent ou le
+reçu inexploitable. La correspondance relie l’identifiant et l’empreinte de
+l’export à un contrat enregistré valide. Ce contrôle ne recalcule pas
+l’empreinte du fichier local et ne certifie pas la véracité de la réponse.
+
+Pour un certificat d’audit, passez le `sha256` imprimé sur le PDF à
+`client.verify_audit_certificate(audit_trail_id, sha256=empreinte)`.
 
 **Intégrité d'archive** — déléguée au vérificateur Evidence indépendant.
 
@@ -168,6 +232,12 @@ code de sortie. Pour rejouer le corpus de conformité publié, clonez le
 [Gateway Evidence](https://github.com/neomundi-io/neomundi-evidence-gateway).
 
 ## Qualification
+
+- Le 23 décembre 2026, les premiers appels des guides français et anglais
+  ont chacun renvoyé cinq indicateurs mesurés et un enregistrement confirmé
+  en `3.8.0`. Le contrôle public a aussi confirmé un contrat déjà émis.
+  La qualification complète de cette version, notamment le flux SSE,
+  reste ouverte.
 
 - **Qualifié en direct contre la production en version de mesure `3.5.0`
   le 2026-11-26** : REST (quatre appels couvrant chaque combinaison de
