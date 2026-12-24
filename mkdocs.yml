@@ -47,9 +47,11 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Python integration guide: USAGE.md
   - Reference:
       - API contract: CONTRAT_API.md
       - Streaming (SSE): STREAMING.md
+      - REST 3.8.0 qualification: COMPATIBILITY_380.md
       - 3.5.0 compatibility scope: COMPATIBILITY_350.md
       - Migration to v2: MIGRATION_V2.md
       - Limits: LIMITES.md
@@ -61,6 +63,7 @@ nav:
       - SDK v2 audit: AUDIT_SDK_V2.md
       - PyPI release readiness: PYPI_RELEASE_READINESS.md
   - Français:
+      - Intégrer le SDK Python: USAGE_FR.md
       - Streaming (SSE): STREAMING_FR.md
 
 # A link that no longer resolves is a defect, not a cosmetic detail: fail the

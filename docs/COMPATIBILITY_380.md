@@ -29,7 +29,7 @@ and SSE 1.0 files byte for byte. This covers all published definitions,
 required fields, types and nullability. The schema check cannot identify
 the running server revision or tell how every provider behaves.
 
-The [local fixtures](../tests/fixtures/local_380/) came from the 3.8.0
+The [local fixtures](https://github.com/neomundi-io/neomundi-python-sdk/tree/main/tests/fixtures/local_380/) came from the 3.8.0
 backend with PostgreSQL and simulated providers. Identifiers, service and
 model names, evaluator details and free text were replaced. The complete
 case has five measured signals. With no checks attempted, both aggregates
