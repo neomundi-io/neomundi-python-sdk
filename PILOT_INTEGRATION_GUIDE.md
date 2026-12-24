@@ -563,9 +563,10 @@ Before you build on it, replay a handful of calls and check:
 
 1. `parse_warnings` is empty on every one;
 2. `result.audit.measurement_version` is in
-   `API_CONTRACT["verified_measurement_versions"]` — that is `3.3.0` or
-   `3.3.1`; record which one you got, with every observation;
-3. no root field in `result.raw` is unknown to this SDK version;
+   `API_CONTRACT["verified_measurement_versions"]` for the installed SDK.
+   Record the served version with every observation.
+3. Check unexpected root fields. The REST fields `log_persisted` and
+   `log_write` are documented [raw fields](docs/COMPATIBILITY_380.md).
 4. a deliberately incomplete call (omit `llm_response`) produces
    `decision_basis == "no_check_attempted"` and no fabricated aggregate.
 
@@ -608,8 +609,8 @@ validation campaign: zero fields required redaction.
 |---|---|
 | A non-empty `parse_warnings` | **Yes — highest value.** It means the contract drifted. |
 | An unknown root field in `result.raw` | **Yes.** The backend evolved past this SDK version. |
-| `measurement_version` **outside** `API_CONTRACT["verified_measurement_versions"]` | **Yes.** Anything other than `3.3.0` or `3.3.1`. |
-| `measurement_version` `3.3.1` where you expected `3.3.0` | **No** — that is production's current version and the REST surface is verified for it. Record it; do not mix series across the two. |
+| `measurement_version` **outside** `API_CONTRACT["verified_measurement_versions"]` | **Yes.** Check the list for your installed SDK. |
+| `measurement_version` `3.3.1` where you expected `3.3.0` | **No.** Record the served version and keep the two series separate. |
 | An aggregate that is `null` **without** any declaration | **Yes.** That invariant should always hold. |
 | A `TypeError` or `AttributeError` from inside the SDK | **Yes.** `require()` exists so you never get an opaque one. |
 | `decision_basis` absent or outside the three known values | **Yes.** |

@@ -1,0 +1,101 @@
+{
+  "measurement_version": "3.8.0",
+  "sdk_version": "2.3.1",
+  "sdk_base_commit": "47fe368d73ca45a071424783ad21430b8e983276",
+  "pypi_wheel_sha256": "85e42faf8b84614137f50180706dd826a56e6114d5abb84593e6df26a317ff90",
+  "production_revision_independently_verified": false,
+  "authenticated_scope_checked": true,
+  "authenticated_quickstarts": [
+    {
+      "summary_written_utc": "2026-12-23T20:17:18Z",
+      "guide": "README_FR.md",
+      "version": "3.8.0",
+      "status": "complete",
+      "measured_signals": 5,
+      "persisted": true,
+      "request_id_present": true,
+      "parse_warnings": 0,
+      "warn_types": [
+        "RuntimeWarning"
+      ],
+      "extra_field_names": 2
+    },
+    {
+      "summary_written_utc": "2026-12-23T20:17:20Z",
+      "guide": "README.md",
+      "version": "3.8.0",
+      "status": "complete",
+      "measured_signals": 5,
+      "persisted": true,
+      "request_id_present": true,
+      "parse_warnings": 0,
+      "warn_types": [],
+      "extra_field_names": 2
+    }
+  ],
+  "authenticated_readbacks": {
+    "summary_written_utc": "2026-12-24T07:39:28Z",
+    "source": "two pre-existing observations separate from the quickstarts",
+    "responses": [
+      {
+        "http": 200,
+        "request_id_matches": true,
+        "measurement_version": "3.8.0",
+        "status": "complete",
+        "signals": 5,
+        "parse_warnings": 0,
+        "version_warnings": 1,
+        "lossless": true,
+        "absent_runtime_metrics": [
+          "token_count",
+          "latency_ms"
+        ]
+      },
+      {
+        "http": 200,
+        "request_id_matches": true,
+        "measurement_version": "3.8.0",
+        "status": "complete",
+        "signals": 5,
+        "parse_warnings": 0,
+        "version_warnings": 0,
+        "lossless": true,
+        "absent_runtime_metrics": [
+          "token_count",
+          "latency_ms"
+        ]
+      }
+    ]
+  },
+  "candidate_readbacks": {
+    "summary_written_utc": "2026-12-24T08:00:46Z",
+    "same_observations": true,
+    "http_statuses": [200, 200],
+    "matches_requested_ids": [true, true],
+    "measurement_versions": ["3.8.0", "3.8.0"],
+    "measured_signals": [5, 5],
+    "parse_warnings": [0, 0],
+    "version_warnings": [0, 0],
+    "lossless": [true, true]
+  },
+  "deployed_schema_sha256": {
+    "govern-rest-1.0.json": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3",
+    "govern-sse-1.0.json": "d05caa8d48c6f64f0124a53f8977914e9e5fe0558ff6172031d3131d36c4c165"
+  },
+  "local_replay": {
+    "rest": [
+      "complete",
+      "not_attempted"
+    ],
+    "sse_content_chunks": [
+      41,
+      1
+    ],
+    "sse_integrity_verified": [
+      true,
+      true
+    ],
+    "get_round_trips": 4
+  },
+  "live_sse_380_verified": false
+}

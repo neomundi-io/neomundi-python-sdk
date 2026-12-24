@@ -40,3 +40,13 @@ def test_publication_requires_named_tag_confirmation_and_environment():
     assert "pypa/gh-action-pypi-publish@release/v1" in yml
     assert "PYPI_TOKEN" not in yml
     assert "password:" not in yml
+
+
+def test_offline_suite_runs_on_installed_wheel_before_artifact_upload():
+    yml = (ROOT / ".github/workflows/publish-pypi.yml").read_text(encoding="utf-8")
+    build, publish = yml.split("\n  publish:", 1)
+    test = "/tmp/neomundi-release-check/bin/python -m pytest -o pythonpath=tests tests"
+    assert build.index("pip install dist/*.whl") < build.index(test)
+    assert build.index(test) < build.index("actions/upload-artifact")
+    assert "continue-on-error" not in build
+    assert "needs: build" in publish

@@ -681,15 +681,16 @@ this public repository may contain only sanitised, non-sensitive reproductions.
 
 > **REST contract compatibility of `POST /v1/govern` with measurement
 > version `3.3.1` is verified by local tests and by replaying a
-> production capture. A direct call of the SDK against production has not
-> been performed.**
+> production capture.** Later REST checks used authenticated calls. See the
+> [3.5.0](docs/COMPATIBILITY_350.md) and [3.8.0](docs/COMPATIBILITY_380.md)
+> evidence for their respective scope.
 
 | | |
 |---|---|
 **Audited reference** | backend commit `68d6057cf620e430e6488da3cfcec9c471c75ed6` |
 **Measurement version of that reference** | `3.3.0` |
-**Measurement versions whose REST surface is verified** | **`3.3.0` and `3.3.1`** |
-**Normalizer version** | `1.0.0` — unchanged across both |
+**Measurement versions verified for REST in this source tree** | `3.3.0`, `3.3.1`, `3.5.0`, `3.8.0` |
+**Normalizer version** | `1.0.0` |
 **Contract source** | the backend's request and response models at that commit |
 **Frozen OpenAPI specification** | **none exists** — this is why a commit is named |
 
@@ -698,7 +699,7 @@ import neomundi
 neomundi.API_CONTRACT
 # {'backend_commit': '68d6057cf620e430e6488da3cfcec9c471c75ed6',
 #  'measurement_version': '3.3.0',
-#  'verified_measurement_versions': ('3.3.0', '3.3.1'),
+#  'verified_measurement_versions': ('3.3.0', '3.3.1', '3.5.0', '3.8.0'),
 #  'normalizer_version': '1.0.0',
 #  'route': 'POST /v1/govern',
 #  'contract_source': 'govern-v3/app/models/responses.py, requests.py',

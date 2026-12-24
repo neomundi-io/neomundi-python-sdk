@@ -80,6 +80,12 @@ jobs:
           /tmp/neomundi-release-check/bin/python -m pip install dist/*.whl
           (cd /tmp && /tmp/neomundi-release-check/bin/python -c "import neomundi; from importlib.metadata import version; assert version('neomundi') == '2.3.1'; assert neomundi.__version__ == '2.3.1'; assert hasattr(neomundi.NeoMundiClient, 'trace'); assert hasattr(neomundi.NeoMundiClient, 'verify'); assert callable(neomundi.verify_evidence_archive)")
 
+      - name: Run offline qualification against the installed wheel
+        run: |
+          /tmp/neomundi-release-check/bin/python -m pip install 'pytest>=8.0'
+          # Keep the test helpers on the path, without shadowing the wheel with src/.
+          /tmp/neomundi-release-check/bin/python -m pytest -o pythonpath=tests tests
+
       - uses: actions/upload-artifact@v4
         with:
           name: neomundi-release-dist

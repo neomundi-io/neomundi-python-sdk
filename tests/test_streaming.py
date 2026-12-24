@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import warnings
 
 import httpx
 import pytest
-from conftest import TEST_API_KEY, TEST_BASE_URL
+from conftest import TEST_API_KEY, TEST_BASE_URL, json_responder, load_fixture, make_client
 
 from neomundi import (
     APIError,
@@ -20,6 +21,7 @@ from neomundi import (
     StreamProtocolError,
     StreamServerError,
     TimeoutError,
+    models,
 )
 from neomundi.streaming import _frames
 
@@ -94,6 +96,41 @@ def client_for(parts, *, status=200, headers=None, retry=None):
         **({"retry": retry} if retry else {}),
     )
     return client, wire, requests
+
+
+@pytest.mark.parametrize("first", ["rest", "stream"])
+def test_version_warning_is_shared_and_never_changes_served_version(first, monkeypatch):
+    monkeypatch.setattr(models, "_warned_versions", set())
+
+    def rest(version):
+        body = load_fixture("local_380/complete.json")
+        body["audit"]["measurement_version"] = version
+        with make_client(json_responder(body)) as client:
+            return client.govern().audit.measurement_version
+
+    def stream(version):
+        end = done(audit={"measurement_version": version})
+        c, _, _ = client_for(
+            [frame("chunk", {"content": end["response_text"]}), frame("done", end)]
+        )
+        with c, c.stream(**ARGS) as source:
+            result = source.collect()
+        assert result.integrity_verified
+        return result.payload["audit"]["measurement_version"]
+
+    routes = (rest, stream) if first == "rest" else (stream, rest)
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("ignore")
+        warnings.simplefilter("always", RuntimeWarning)
+        for version in ("3.8.0", "99.0.0", "99.0.1"):
+            for route in routes:
+                before = len(seen)
+                assert route(version) == version
+                expected = version != "3.8.0" and route is routes[0]
+                assert len(seen) == before + int(expected)
+                if expected:
+                    assert seen[-1].category is RuntimeWarning
+                    assert version in str(seen[-1].message)
 
 
 def test_rest_and_sse_are_distinct_routes_and_sse_body_does_not_contain_fake_metrics():
