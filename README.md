@@ -80,9 +80,9 @@ with NeoMundiClient(
     print(result.request_id, result.audit.measurement_version)
 ```
 
-The example prints a request ID and a measurement version. A
-`RuntimeWarning` for `3.8.0` means qualification of that version is still
-open. Keep the ID to find the measurement in Control Tower. Avoid repeating
+Keep the request ID to find the measurement in Control Tower. The published
+SDK 2.3.1 can still emit a `RuntimeWarning` for `3.8.0`. The source tree now
+includes the [REST qualification](docs/COMPATIBILITY_380.md). Avoid repeating
 a submission solely because of this warning. Checking a signature requires
 a contract issued separately for the observation.
 
@@ -230,10 +230,11 @@ as-is. To replay the published conformance corpus, clone the
 
 ## Qualification
 
-- On 2026-12-23 the English and French quickstarts each returned five
-  measured signals and a confirmed observation on `3.8.0`. The public
-  check also matched an existing signed contract. Full qualification
-  of this version, including streaming, remains open.
+- **REST 3.8.0**. Both quickstarts returned five measured signals on
+  2026-12-23. On 2026-12-24 the SDK parsed two authenticated readbacks
+  without loss. Both deployed schemas matched the pinned files. The
+  [evidence](docs/COMPATIBILITY_380.md) includes local SSE replays.
+  A live SSE run on this version remains open.
 
 - **Live-qualified against production at measurement version `3.5.0`
   on 2026-11-26**: REST (four calls covering every runtime-metric combination)
@@ -242,9 +243,10 @@ as-is. To replay the published conformance corpus, clone the
 - REST persistence verified in production on 2026-11-15.
 - Offline test suite and deployed-schema parity run in CI on Python 3.9, 3.11,
   3.12 and 3.13.
-- Verified measurement versions `3.3.0`, `3.3.1`, `3.5.0` are declared in
-  `models.VERIFIED_MEASUREMENT_VERSIONS`; the SDK emits one compatibility
-  warning per other version it receives.
+- This source tree lists REST versions `3.3.0`, `3.3.1`, `3.5.0` and `3.8.0`
+  in `models.VERIFIED_MEASUREMENT_VERSIONS`. REST and SSE share one
+  warning per unlisted version per process. Compare measurements only
+  within the same measurement version.
 
 Details: [3.5.0 compatibility scope](docs/COMPATIBILITY_350.md) ·
 [verification results](docs/VERIFICATION_V2.md).

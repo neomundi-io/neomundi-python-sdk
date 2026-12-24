@@ -584,15 +584,17 @@ sans clés ni données privées.
 
 ## 6. Compatibilité des versions
 
-La compatibilité REST `3.3.1` est établie par tests locaux et rejeu,
-pas par un appel direct de ce SDK à la production.
+La qualification REST `3.3.1` repose sur des tests locaux et un rejeu.
+Les contrôles suivants ont utilisé des appels authentifiés. Voir les
+résultats pour [3.5.0](docs/COMPATIBILITY_350.md) et
+[3.8.0](docs/COMPATIBILITY_380.md).
 
 | Référence | Valeur |
 |---|---|
 | Commit backend audité | `68d6057cf620e430e6488da3cfcec9c471c75ed6` |
 | Version de mesure de référence | `3.3.0` |
-| Versions dont la surface REST est vérifiée | `3.3.0`, `3.3.1` |
-| Normaliseur | `1.0.0`, inchangé entre ces références |
+| Versions REST vérifiées dans ce code source | `3.3.0`, `3.3.1`, `3.5.0`, `3.8.0` |
+| Normaliseur | `1.0.0` |
 | Contrat | Modèles de requête et réponse à ce commit |
 | OpenAPI figée | Aucune à cette référence |
 
@@ -604,7 +606,7 @@ import neomundi
 neomundi.API_CONTRACT
 # {'backend_commit': '68d6057cf620e430e6488da3cfcec9c471c75ed6',
 #  'measurement_version': '3.3.0',
-#  'verified_measurement_versions': ('3.3.0', '3.3.1'),
+#  'verified_measurement_versions': ('3.3.0', '3.3.1', '3.5.0', '3.8.0'),
 #  'normalizer_version': '1.0.0',
 #  'route': 'POST /v1/govern',
 #  'contract_source': 'govern-v3/app/models/responses.py, requests.py',

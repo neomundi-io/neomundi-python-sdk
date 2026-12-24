@@ -83,10 +83,10 @@ with NeoMundiClient(
     print(result.request_id, result.audit.measurement_version)
 ```
 
-Le premier appel affiche un identifiant et la version de mesure. Si vous
-voyez un `RuntimeWarning` pour `3.8.0`, la qualification de cette version
-est encore ouverte. Gardez l’identifiant affiché pour retrouver la mesure
-dans Control Tower. Un avertissement seul ne justifie pas un nouvel envoi.
+Gardez l’identifiant affiché pour retrouver la mesure dans Control Tower.
+Le SDK 2.3.1 publié peut encore émettre un `RuntimeWarning` pour `3.8.0`.
+Le code source intègre désormais la [qualification REST](docs/COMPATIBILITY_380.md).
+Un avertissement seul ne justifie pas un nouvel envoi.
 Pour vérifier une signature, il faut aussi disposer du contrat signé associé
 à cette mesure.
 
@@ -233,11 +233,12 @@ code de sortie. Pour rejouer le corpus de conformité publié, clonez le
 
 ## Qualification
 
-- Le 23 décembre 2026, les premiers appels des guides français et anglais
-  ont chacun renvoyé cinq indicateurs mesurés et un enregistrement confirmé
-  en `3.8.0`. Le contrôle public a aussi confirmé un contrat déjà émis.
-  La qualification complète de cette version, notamment le flux SSE,
-  reste ouverte.
+- **REST 3.8.0**. Les deux guides ont chacun produit cinq indicateurs
+  mesurés le 23 décembre 2026. Le 24 décembre, le SDK a relu deux
+  observations après authentification sans perte de données. Les deux
+  schémas déployés sont identiques aux références. Les
+  [résultats](docs/COMPATIBILITY_380.md) incluent des flux SSE rejoués
+  localement. Un essai SSE en production reste à faire pour cette version.
 
 - **Qualifié en direct contre la production en version de mesure `3.5.0`
   le 2026-11-26** : REST (quatre appels couvrant chaque combinaison de
@@ -246,9 +247,10 @@ code de sortie. Pour rejouer le corpus de conformité publié, clonez le
 - Persistance REST vérifiée en production le 2026-11-15.
 - Tests hors ligne et parité des schémas déployés exécutés en CI sous
   Python 3.9, 3.11, 3.12 et 3.13.
-- Les versions de mesure vérifiées `3.3.0`, `3.3.1` et `3.5.0` sont déclarées
-  dans `models.VERIFIED_MEASUREMENT_VERSIONS` ; le SDK émet un avertissement de
-  compatibilité par autre version reçue.
+- Le code source déclare `3.3.0`, `3.3.1`, `3.5.0` et `3.8.0` pour REST dans
+  `models.VERIFIED_MEASUREMENT_VERSIONS`. REST et SSE partagent un seul
+  avertissement par version inconnue dans chaque processus. Comparez les
+  mesures uniquement à version de mesure identique.
 
 Détails : [périmètre de preuve 3.5.0](docs/COMPATIBILITY_350.md) ·
 [vérifications effectuées](docs/VERIFICATION_V2.md).

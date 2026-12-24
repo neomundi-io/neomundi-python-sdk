@@ -5,7 +5,14 @@ Versionnement sémantique.
 
 ---
 
-## [2.3.1] — À paraître
+## [Non publié]
+
+- Le SDK reconnaît la version de mesure `3.8.0` sur la base de sa
+  [qualification REST](docs/COMPATIBILITY_380.md). Les flux SSE ont été
+  rejoués localement. Le dernier essai SSE en production reste celui de
+  `3.5.0`. REST et SSE continuent à signaler chaque version inconnue une fois.
+
+## [2.3.1]
 
 - Les deux routes de vérification publique reçoivent une requête sans clé
   du SDK, sans cookies et sans authentification héritée du client HTTP.

@@ -10,6 +10,7 @@ include LICENSE_NOTICE.md
 # NOTICE porte le titulaire des droits : il voyage avec la licence.
 include NOTICE
 recursive-include docs *.md
+include docs/evidence/rest_qualification_380_20261224.json
 recursive-include examples *.py *.disabled
 recursive-include tests *.py *.json
 

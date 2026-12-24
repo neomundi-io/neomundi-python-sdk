@@ -501,7 +501,8 @@ Sur des appels autorisés dans l’environnement visé :
 
 1. Vérifier l’absence de `parse_warnings`.
 2. Vérifier que la version de mesure figure dans `verified_measurement_versions`, puis l’enregistrer.
-3. Rechercher les champs racine inconnus.
+3. Examiner les champs racine inconnus. Le SDK conserve `log_persisted` et
+   `log_write` dans les [données brutes](docs/COMPATIBILITY_380.md).
 4. Vérifier qu’un appel sans `llm_response` déclare `no_check_attempted` ; ne pas confondre absence de contrôle et mesure complète.
 
 Si les trois premiers contrôles échouent, examiner et signaler l’écart

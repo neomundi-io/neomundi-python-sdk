@@ -1,0 +1,201 @@
+{
+  "_fixture_origin": "synthetic",
+  "_fixture_note": "Local ASGI backend 3.8.0 with PostgreSQL and simulated providers.",
+  "_fixture_redacted": [
+    "request_id",
+    "timestamp",
+    "audit.trace_id",
+    "system_id",
+    "model",
+    "evaluators.* identity and hashes",
+    "governance.reasons"
+  ],
+  "contract_version": "neomundi.govern.rest/1.0",
+  "token_count_source": "caller_declared",
+  "token_count_scope": "caller_declared",
+  "token_count_unit": "tokens",
+  "stream_contract_metadata": null,
+  "request_id": "test-380-complete",
+  "timestamp": "2026-12-24T00:00:00Z",
+  "system_id": "local-test",
+  "mode": "OBS",
+  "g_score": 0.454,
+  "g_final": 0.894094,
+  "v_score": 0.27,
+  "delta_g": null,
+  "checks_emitted": 3,
+  "trajectory_points": null,
+  "measured_signals": [
+    "stability_score",
+    "coherence_score",
+    "semantic_risk",
+    "factual_hallucination_score",
+    "semantic_instability_score"
+  ],
+  "measurement": {
+    "status": "complete",
+    "checks_attempted": 3,
+    "checks_succeeded": 3,
+    "coverage": 1.0,
+    "confidence_basis": "measurement_coverage",
+    "degraded_g_inputs": [],
+    "failed_checks": {},
+    "missing_required_signals": [],
+    "absent_runtime_metrics": [],
+    "aggregates_publishable": true
+  },
+  "unmeasured_signals": null,
+  "processing_time_ms": 2.26,
+  "latency_ms": 10.0,
+  "model": "fixture-model",
+  "evaluators": {
+    "stability_score": {
+      "evaluator": "fixture-evaluator",
+      "model_used": null,
+      "status": "measured",
+      "reason": null,
+      "model_configured": null,
+      "served_by": null,
+      "attempts": null,
+      "latency_ms": null,
+      "evaluator_runtime": null,
+      "prompt_template_hash": null,
+      "inference_config_hash": null,
+      "config_fingerprint": null
+    },
+    "coherence_score": {
+      "evaluator": "fixture-evaluator",
+      "model_used": "fixture-model_used",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "fixture-model_configured",
+      "served_by": null,
+      "attempts": 2,
+      "latency_ms": 0.4,
+      "evaluator_runtime": "fixture-evaluator_runtime",
+      "prompt_template_hash": null,
+      "inference_config_hash": "fixture-inference_config_hash",
+      "config_fingerprint": "fixture-config_fingerprint"
+    },
+    "semantic_risk": {
+      "evaluator": "fixture-evaluator",
+      "model_used": "fixture-model_used",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "fixture-model_configured",
+      "served_by": null,
+      "attempts": 1,
+      "latency_ms": 0.3,
+      "evaluator_runtime": "fixture-evaluator_runtime",
+      "prompt_template_hash": "fixture-prompt_template_hash",
+      "inference_config_hash": "fixture-inference_config_hash",
+      "config_fingerprint": "fixture-config_fingerprint"
+    },
+    "factual_hallucination_score": {
+      "evaluator": "fixture-evaluator",
+      "model_used": "fixture-model_used",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "fixture-model_configured",
+      "served_by": "fixture-served_by",
+      "attempts": 1,
+      "latency_ms": 0.2,
+      "evaluator_runtime": "fixture-evaluator_runtime",
+      "prompt_template_hash": "fixture-prompt_template_hash",
+      "inference_config_hash": "fixture-inference_config_hash",
+      "config_fingerprint": "fixture-config_fingerprint"
+    },
+    "semantic_instability_score": {
+      "evaluator": "fixture-evaluator",
+      "model_used": "fixture-model_used",
+      "status": "measured",
+      "reason": null,
+      "model_configured": "fixture-model_configured",
+      "served_by": "fixture-served_by",
+      "attempts": 1,
+      "latency_ms": 0.2,
+      "evaluator_runtime": "fixture-evaluator_runtime",
+      "prompt_template_hash": "fixture-prompt_template_hash",
+      "inference_config_hash": "fixture-inference_config_hash",
+      "config_fingerprint": "fixture-config_fingerprint"
+    }
+  },
+  "provider": null,
+  "governance": {
+    "decision": "FLAG",
+    "decision_basis": "measured_thresholds",
+    "confidence": 1.0,
+    "reasons": [
+      "test reason 1",
+      "test reason 2",
+      "test reason 3"
+    ]
+  },
+  "quality": {
+    "g_score": 0.454,
+    "stability_score": 0.756667,
+    "confidence": 1.0,
+    "coherence_score": 1.0,
+    "semantic_risk": 0.0,
+    "factual_hallucination_score": 0.73,
+    "semantic_instability_score": 0.0,
+    "information_density": 0.6379,
+    "suspect_phrases": []
+  },
+  "runtime": {
+    "r_score": 0.995999,
+    "latency_score": 0.99,
+    "cost_score": 1.0,
+    "e_token": 6e-06,
+    "energy_score": 0.999994
+  },
+  "metrics": {
+    "energy_score": 0.243333,
+    "e_token": 6e-06,
+    "cost_proxy": 0.0,
+    "latency_proxy": 0.002,
+    "stability_score": 0.243333
+  },
+  "baseline": {
+    "reference_energy": 0.05,
+    "observed_energy": 0.0006,
+    "delta_E": 0.0494,
+    "calibration_status": null,
+    "esi_q": 1.0,
+    "esi_bootstrap": true
+  },
+  "audit": {
+    "measurement_version": "3.8.0",
+    "normalizer_version": "1.0.0",
+    "trace_id": "local-complete"
+  },
+  "density": {
+    "volumetric_density": 3.030303,
+    "informational_energy": 102.19,
+    "factual_input_measured": true,
+    "unmeasured_reason": null,
+    "informational_density": 1.0219,
+    "volumetric_density_basis": "response_tokens_per_prompt_character",
+    "risk_coefficient": 3
+  },
+  "esi": {
+    "g_final": 0.894094,
+    "s_component": 0.302667,
+    "p_component": 0.244642,
+    "q_component": 0.146785,
+    "c_component": 0.2,
+    "s_value": 0.756667,
+    "p_value": 0.978569,
+    "q_value": 0.978569,
+    "c_value": 1.0,
+    "betas": {
+      "beta_s": 0.4,
+      "beta_p": 0.25,
+      "beta_q": 0.15,
+      "beta_c": 0.2
+    }
+  },
+  "rag_grounding": null,
+  "log_persisted": true,
+  "log_write": "inserted"
+}
